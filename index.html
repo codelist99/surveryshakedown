@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en"><head><script data-jvz-button-params="20261215">
+/* Forward supplied affiliate attribution to current and dynamically added JVZoo buy links. */
+;(function () {
+  if (window.__JVZ_BUTTON_PARAMS__) return;
+  window.__JVZ_BUTTON_PARAMS__ = true;
+  const params = new Map();
+  new URLSearchParams(location.search).forEach(function (value, key) {
+    key = key.toLowerCase();
+    if ((key === 'aid' || key === 'tid') && value.trim()) params.set(key, value);
+  });
+  if (!params.size) return;
+  function rewrite(anchor) {
+    if (!anchor || !anchor.getAttribute) return;
+    try {
+      const url = new URL(anchor.getAttribute('href'), location.href);
+      if (!/^(?:www\.|checkout\.|i\.)?jvzoo\.com$/i.test(url.hostname) || !/^\/b\//i.test(url.pathname)) return;
+      params.forEach(function (value, key) {
+        Array.from(url.searchParams.keys()).forEach(function (existing) {
+          if (existing.toLowerCase() === key) url.searchParams.delete(existing);
+        });
+        url.searchParams.set(key, value);
+      });
+      if (anchor.href !== url.href) anchor.setAttribute('href', url.href);
+    } catch (_) {}
+  }
+  function scan(root) {
+    if (root.matches && root.matches('a[href]')) rewrite(root);
+    if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(rewrite);
+  }
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      if (record.type === 'attributes') rewrite(record.target);
+      else record.addedNodes.forEach(scan);
+    });
+  }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['href']});
+  ['pointerdown', 'click', 'auxclick'].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      const target = event.target.closest && event.target.closest('a[href]');
+      if (target) rewrite(target);
+    }, true);
+  });
+  scan(document);
+})();
+
+</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IntelliPay Research &mdash; Paid Ad Review Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="dns-prefetch" href="https://www.youtube.com">
+<link rel="dns-prefetch" href="https://i.ytimg.com">
+<style>
+/* =====================================================================
+   IntelliPay Research — paid ad review panel.
+   Structure: intro (front page) -> 3 ad reviews -> x3 bonus -> claim.
+   Deliberately plain: app bar + balance, one thing on screen at a time.
+   Social proof lives ONLY inside the revealed .buy-sec.
+   No third-party logo or mark is used; the only wordmark is IntelliPay Research.
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f; --dim:#606060; --line:#e5e5e5; --soft:#f6f7f8;
+  --brand:#0b3d6b; --brand-2:#1565a8; --money:#0f8a3d; --gold:#c8952c; --red:#cc0000;
+}
+html,body{overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hide{display:none!important}
+
+/* ---------------- app bar ---------------- */
+.appbar{position:sticky;top:0;z-index:50;background:#fff;display:flex;align-items:center;
+  gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:9px;flex:none}
+.mark .m{width:27px;height:27px;border-radius:7px;background:var(--brand);color:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.mark b{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark b span{color:var(--brand-2)}
+.bar-sp{flex:1}
+
+/* balance pill, top right corner */
+.bal{display:inline-flex;align-items:center;gap:8px;flex:none;background:#eaf7ee;
+  border:1px solid #bfe3cb;border-radius:20px;padding:6px 13px 6px 10px;position:relative}
+.bal svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--money);stroke-width:1.9}
+.bal .k{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#5c6b61;line-height:1.1}
+.bal .v{display:block;font-size:16px;font-weight:700;color:var(--money);line-height:1.15;font-variant-numeric:tabular-nums}
+.bal.hit{animation:balhit .7s ease}
+@keyframes balhit{0%{transform:scale(1)}18%{transform:scale(1.14)}45%{transform:scale(.98)}100%{transform:scale(1)}}
+.bal .float{position:absolute;right:10px;top:4px;font-size:15px;font-weight:700;color:var(--money);
+  opacity:0;pointer-events:none;white-space:nowrap}
+.bal .float.go{animation:rise 1.5s ease forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(4px)}15%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media(max-width:400px){
+  .mark b{font-size:14px}
+  .appbar{gap:8px;padding:9px 11px}
+  .bal{padding:5px 11px 5px 9px}
+  .bal .v{font-size:15px}
+}
+
+/* ---------------- shell ---------------- */
+.shell{max-width:660px;margin:0 auto;padding:0 14px 48px}
+@media(min-width:720px){.shell{padding:10px 20px 56px}}
+
+/* ---------------- front page ---------------- */
+.intro{padding-top:22px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:#8a8f99}
+.eyebrow b{font-weight:700;color:var(--brand-2)}
+.intro h1{font-size:clamp(25px,6.4vw,33px);line-height:1.2;font-weight:700;letter-spacing:-.02em;
+  margin-top:12px}
+.intro .lead{font-size:16px;color:#3a3a3a;margin-top:12px;line-height:1.6}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.sec-k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a8f99;font-weight:700}
+
+.how{display:grid;gap:14px;margin-top:14px}
+@media(min-width:620px){.how{grid-template-columns:repeat(3,1fr);gap:18px}}
+.how div{display:flex;gap:11px;align-items:flex-start}
+@media(min-width:620px){.how div{display:block}}
+.how i{width:25px;height:25px;flex:none;border-radius:50%;background:var(--brand);color:#fff;
+  font-style:normal;font-size:12.5px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;margin-bottom:9px}
+.how b{display:block;font-size:15.5px;font-weight:700}
+.how p{font-size:14px;color:var(--dim);margin-top:3px;line-height:1.5}
+
+.today{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.today .r{display:flex;align-items:center;gap:12px;padding:12px 15px;font-size:15px}
+.today .r+.r{border-top:1px solid var(--line)}
+.today .r span{flex:1;min-width:0}
+.today .r small{display:block;font-size:12.5px;color:#9aa3b2}
+.today .r em{font-style:normal;font-weight:700;color:var(--money);font-variant-numeric:tabular-nums}
+.today .t{display:flex;justify-content:space-between;align-items:baseline;padding:12px 15px;
+  background:var(--soft);border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.today .t b{font-size:17px;color:var(--money);font-variant-numeric:tabular-nums}
+.mins{font-size:13.5px;color:var(--dim);margin-top:10px}
+
+.go-wrap{margin-top:24px}
+.go-btn{width:100%;background:var(--money);color:#fff;border-radius:12px;padding:17px 18px;
+  font-size:clamp(17px,4.6vw,20px);font-weight:700;display:flex;align-items:center;
+  justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(15,138,61,.28)}
+.go-btn svg{width:17px;height:17px;fill:#fff;flex:none}
+.go-note{font-size:13px;color:var(--dim);text-align:center;margin-top:10px;line-height:1.55}
+
+.trust{display:grid;gap:10px;margin-top:22px}
+.trust p{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3a3a3a;line-height:1.5}
+.trust svg{width:16px;height:16px;flex:none;margin-top:3px;fill:none;stroke:var(--brand-2);stroke-width:2}
+
+/* ⚠️ Mike: panel stats strip — values deliberately left as em dashes.
+   Fill them in only with numbers you can actually stand behind. */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:22px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{background:#fff;padding:13px 11px;text-align:center}
+.stats b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:#8a8f99;margin-top:3px;line-height:1.35}
+
+/* ---------------- player ---------------- */
+.stage{position:relative;background:#000;line-height:0;overflow:hidden;margin-top:16px;
+  max-height:1400px;transition:opacity .4s ease,max-height .5s ease,margin .45s ease,transform .4s ease}
+.stage.ratio{aspect-ratio:16/9}
+.stage.vsl{aspect-ratio:auto;max-width:400px;margin-left:auto;margin-right:auto;border-radius:14px}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+/* self-hosted ad: sits exactly where the iframe would, and is just as untouchable */
+.stage video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  background:#000;object-fit:contain;pointer-events:none}
+.stage video::-webkit-media-controls{display:none!important}
+@media(min-width:560px){.stage{border-radius:12px}}
+.stage.gone{opacity:0;max-height:0;margin-top:0;transform:scale(.985);pointer-events:none}
+
+/* a transparent lid: the ad cannot be paused, seeked or skipped */
+.lid{position:absolute;inset:0;z-index:4;background:transparent}
+/* hides the frame or two where the player shows its own title card */
+.veil{position:absolute;inset:0;z-index:8;background:#000;color:#6b7b8c;display:flex;
+  align-items:center;justify-content:center;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;transition:opacity .35s ease;pointer-events:none}
+.veil.off{opacity:0}
+.start{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:13px;background:rgba(6,14,24,.94);color:#fff;text-align:center;padding:20px}
+.start b{font-size:17px;font-weight:700;line-height:1.3;max-width:340px}
+.start button{background:var(--money);color:#fff;border-radius:24px;padding:12px 24px;
+  font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 8px 20px rgba(15,138,61,.35)}
+.start button svg{width:16px;height:16px;fill:#fff}
+/* iPhone / strict autoplay: when a tap on "Play this ad" still could not start the
+   video from the page, hand the tap to YouTube's own play button for one moment.
+   The lid comes back the instant the ad is playing. */
+.stage.direct iframe{pointer-events:auto}
+.stage.direct .lid{display:none}
+
+/* unskippable banner + house progress bar */
+.noskip{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:9px;
+  min-height:42px;padding:10px 12px;background:#0a0a0a;color:#fff;
+  font-size:11.5px;line-height:1;pointer-events:none}
+.noskip::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;
+  background:linear-gradient(to top,rgba(10,10,10,.9),rgba(10,10,10,0))}
+.noskip .tag{background:rgba(255,255,255,.17);border-radius:3px;padding:3px 6px;font-weight:700;
+  letter-spacing:.08em}
+.noskip .left{margin-left:auto;font-variant-numeric:tabular-nums;color:#dfe6ee}
+.pbar{position:absolute;left:0;bottom:42px;height:3px;z-index:7;background:var(--money);width:0;
+  transition:width .25s linear}
+
+/* ---------------- ad step furniture ---------------- */
+.steps{display:flex;align-items:center;gap:7px;margin-top:16px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--money)}
+.steps i.now{background:var(--brand-2)}
+.steprow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px;
+  font-size:13.5px;color:var(--dim)}
+.steprow b{color:var(--ink);font-weight:700;font-size:14.5px}
+.steprow span b{color:var(--money);font-size:15px;margin-left:3px;font-variant-numeric:tabular-nums}
+
+/* ---------------- rating ---------------- */
+.ask{margin-top:18px;text-align:center;transition:transform .35s ease}
+.ask.solo{margin-top:30px}
+.ask>b{display:block;font-size:clamp(19px,4.8vw,23px);font-weight:700;letter-spacing:-.01em}
+.ask>p{font-size:14px;color:var(--dim);margin-top:5px}
+.rate{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.rate button{flex:1;max-width:230px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:12px;padding:17px 10px;font-size:15px;font-weight:600;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease,box-shadow .2s ease}
+.rate button svg{width:27px;height:27px;fill:none;stroke:var(--ink);stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.rate:not(.locked) button:hover{border-color:#b9c4d2;background:#fafafa}
+.rate:not(.locked) button{box-shadow:0 2px 10px rgba(11,61,107,.07)}
+.rate.locked button{opacity:.4;cursor:not-allowed}
+.rate.nope button{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.rate button.picked{border-color:var(--money);background:#eaf7ee}
+.rate button.picked svg{stroke:var(--money)}
+.lockline{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;
+  font-size:13px;color:#9aa3b2}
+.lockline svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:80;
+  background:#1b1b1b;color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- bonus multiplier ---------------- */
+.bonus{margin-top:20px;border-radius:16px;padding:28px 18px 26px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;background:linear-gradient(150deg,#0b3d6b,#071f37 60%)}
+.bonus::after{content:"";position:absolute;inset:-40% -10%;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,rgba(200,149,44,.35),transparent 60%)}
+.bonus .kick{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);
+  color:var(--gold);border-radius:20px;padding:5px 13px;font-size:11.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase}
+.bonus h2{position:relative;font-size:22px;font-weight:700;margin-top:14px;line-height:1.25}
+.bonus .was{position:relative;margin-top:12px;font-size:14px;color:#b9c4d2}
+.bonus .was s{opacity:.8}
+.bonus .big{position:relative;font-size:clamp(38px,11vw,56px);font-weight:700;line-height:1.05;
+  margin-top:6px;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(200,149,44,.45)}
+.bonus .x3{position:relative;display:inline-block;margin-top:12px;border:2px solid var(--gold);
+  color:var(--gold);border-radius:8px;padding:6px 14px;font-size:17px;font-weight:700;letter-spacing:.06em}
+.bonus .x3.slam{animation:slam .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes slam{0%{opacity:0;transform:scale(3) rotate(-14deg)}60%{opacity:1;transform:scale(.92) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+.bonus .note{position:relative;font-size:13px;color:#b9c4d2;margin-top:14px;line-height:1.5;
+  max-width:420px;margin-left:auto;margin-right:auto}
+.spark{position:absolute;width:9px;height:9px;border-radius:2px;pointer-events:none;opacity:0}
+.spark.go{animation:fly 1.5s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+
+/* while a price variant still has placeholder ids, hide the player and show a
+   neutral card instead of VTurb's "Video not found" */
+.noplayer [data-vturb]{display:none}
+.vsl-wait{display:none;aspect-ratio:4/5;max-width:400px;margin:0 auto;border-radius:10px;
+  background:#06101c;color:#6b8199;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  line-height:1.7;text-align:center;padding:22px;align-items:center;justify-content:center}
+.noplayer .vsl-wait{display:flex}
+/* ---------------- claim / VSL step ---------------- */
+.claim-head{text-align:center;padding-top:20px}
+.claim-head h1{font-size:clamp(21px,5.4vw,25px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.claim-head p{font-size:15px;color:#3a3a3a;margin-top:8px;max-width:460px;margin-left:auto;margin-right:auto}
+.claim-head p b{color:var(--money)}
+
+/* revealed by the player: Action Button -> Show hidden content -> Class -> buy-sec */
+.buy-sec{display:none;padding-top:20px}
+.cdown{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.cdown .tl{font-size:12.5px;font-weight:700;color:var(--red);text-transform:uppercase;
+  letter-spacing:.06em;text-align:right;line-height:1.25;max-width:110px}
+.ring{position:relative;width:60px;height:60px;flex:none}
+.ring svg{width:60px;height:60px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .trk{stroke:#e5e5e5}
+.ring .arc{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:-7px}
+.ring em{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-style:normal;
+  font-size:9px;letter-spacing:.1em;color:#9aa3b2}
+.cdown .colon{font-size:22px;font-weight:700;color:#9aa3b2;margin-top:-6px}
+.buy-btn{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;
+  background:var(--money);color:#fff;border-radius:12px;padding:18px 16px;text-align:center;
+  box-shadow:0 8px 22px rgba(15,138,61,.3);animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@media (prefers-reduced-motion:reduce){.buy-btn,.bal.hit,.rate.nope button{animation:none}}
+.buy-main{font-size:clamp(18px,4.8vw,23px);font-weight:700;line-height:1.2}
+.buy-sub{font-size:14px;font-weight:500;opacity:.93}
+.textlink{display:block;text-align:center;margin-top:12px;color:#1155cc;font-size:15px;
+  text-decoration:underline}
+.disclose{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.55}
+.guar{display:flex;gap:9px;align-items:flex-start;justify-content:center;margin-top:16px;
+  font-size:13px;color:#3a3a3a;line-height:1.5;max-width:460px;margin-left:auto;margin-right:auto}
+.guar svg{width:19px;height:19px;flex:none;margin-top:1px;fill:none;stroke:var(--money);stroke-width:1.9}
+
+/* ---------------- social proof — ONLY inside .buy-sec ---------------- */
+.proof{margin-top:30px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.proof-h{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line);
+  background:var(--soft)}
+.proof-h b{font-size:15.5px;font-weight:700;flex:1}
+.proof-h .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  color:var(--red);letter-spacing:.06em}
+.proof-h .pill i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blip 1.5s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.12}}
+.feed{max-height:330px;overflow-y:auto}
+.led{display:flex;align-items:center;gap:11px;padding:11px 15px;font-size:14.5px}
+.led+.led{border-top:1px solid #f0f0f0}
+.led .a{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.led .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.led .n small{display:block;color:#9aa3b2;font-size:12px;font-weight:400}
+.led .v{font-weight:700;color:var(--money);font-variant-numeric:tabular-nums;flex:none;text-align:right}
+.led .v small{display:block;color:#9aa3b2;font-size:11px;font-weight:400}
+.feed .led{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.proof-f{padding:11px 15px;border-top:1px solid var(--line);background:var(--soft);
+  font-size:12px;color:#8a8f99;line-height:1.5}
+
+/* ---------------- footer ---------------- */
+.foot{border-top:1px solid var(--line);margin-top:200px;padding-top:18px;text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;color:var(--dim)}
+.foot-links a{text-decoration:none}
+.foot p{font-size:11.5px;color:#8a8f99;line-height:1.6;margin-top:12px;max-width:620px;
+  margin-left:auto;margin-right:auto}
+
+/* ---------------- simplified landing ---------------- */
+.intro h1{font-size:clamp(34px,8vw,52px);line-height:1.08;letter-spacing:-.03em;text-align:center;
+  margin-top:26px}
+.intro .lead{font-size:clamp(18px,4.4vw,22px);color:#3a3a3a;text-align:center;margin-top:14px;
+  max-width:420px;margin-left:auto;margin-right:auto;line-height:1.5}
+.paybox{margin:28px auto 0;max-width:380px;border:1px solid var(--line);border-radius:14px;
+  padding:20px 18px;text-align:center;background:#fbfdfb}
+.paybox .pk{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8f99}
+.paybox .pv{display:block;font-size:clamp(40px,11vw,54px);font-weight:700;color:var(--money);
+  line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+.paybox .ps{display:block;font-size:14.5px;color:var(--dim);margin-top:6px}
+.go-wrap{margin-top:26px}
+.go-btn{width:100%;max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  gap:11px;background:var(--money);color:#fff;border-radius:14px;padding:22px 20px;
+  font-size:clamp(19px,5vw,24px);font-weight:700;box-shadow:0 10px 26px rgba(15,138,61,.3)}
+.go-btn svg{width:20px;height:20px;fill:#fff}
+.go-note{text-align:center;font-size:14px;color:var(--dim);margin-top:12px}
+.intro .mini{text-align:center;font-size:13.5px;color:#8a8f99;margin-top:26px;line-height:1.6}
+
+/* ---------------- while the ad plays ---------------- */
+.watching{text-align:center;padding:26px 16px 8px}
+.watching .wi{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;
+  border-radius:50%;background:#eef4fb;margin-bottom:14px}
+.watching .wi svg{width:26px;height:26px;fill:none;stroke:var(--brand-2);stroke-width:1.8}
+.watching b{display:block;font-size:clamp(20px,5vw,25px);font-weight:700;letter-spacing:-.01em}
+.watching p{font-size:15.5px;color:var(--dim);margin:8px auto 0;max-width:420px;line-height:1.55}
+</style>
+<script>
+window.PRICE_CFG = {
+  account: '6f49acda-9a31-4c06-8cd8-ee4a2fb166db',
+  param: 'pr', store: 'jvz_panel_', def: '19', autoload: false,
+  variants: {
+    '19': { price:'$19', player:'6ad00f179b7becf84d5c1b25',
+      stream:'6ad00eddcf93fbce1a95db22',
+      link:'https://www.jvzoo.com/b/119215/461127/99' }
+  }
+};
+</script>
+<script src="pricing.js"></script>
+<script>
+/* ---- optional self-hosted ad manifest ----
+   /panel/ads.js (generated by tools/import_ads.py) sets window.LOCAL_ADS to a map
+   of YouTube id -> { "1080":"/video/x-1080.mp4", "720":..., "480":...,
+   "poster":"/video/x.jpg", "duration":123 }.
+   Any ad with an entry plays from our own MP4; every other ad still plays through
+   YouTube exactly as before. If the file is not deployed the 404 is harmless. */
+(function(){
+  var waiting = [];
+  window.LOCAL_ADS_READY = false;
+  window.onLocalAds = function(cb){
+    if (window.LOCAL_ADS_READY) cb(); else waiting.push(cb);
+  };
+  var done = function(){
+    if (window.LOCAL_ADS_READY) return;
+    window.LOCAL_ADS_READY = true;
+    if (!window.LOCAL_ADS || typeof window.LOCAL_ADS !== 'object') window.LOCAL_ADS = {};
+    for (var i=0;i<waiting.length;i++){ try { waiting[i](); } catch(e){} }
+    waiting = [];
+  };
+  try {
+    var s = document.createElement('script');
+    s.src = 'ads.js';
+    s.async = true;
+    s.onload = done;
+    s.onerror = done;                       /* no manifest deployed — carry on */
+    (document.head || document.documentElement).appendChild(s);
+    setTimeout(done, 4000);                 /* never let a slow file hold the panel up */
+  } catch(e){ done(); }
+})();
+</script>
+</head><body>
+
+<!-- ======================= app bar ======================= -->
+<header class="appbar">
+  <span class="mark"><span class="m">iP</span><b>IntelliPay <span>Research</span></b></span>
+  <span class="bar-sp"></span>
+  <span class="bal" id="bal">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2"/><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M16 13h2"/></svg>
+    <span><span class="k">Balance</span><span class="v" id="bal-v">$0.00</span></span>
+    <span class="float" id="bal-f"></span>
+  </span>
+</header>
+
+<div class="shell">
+
+  <!-- ======================= front page ======================= -->
+  <section class="intro" id="intro">
+
+    <h1>Get paid to watch videos.</h1>
+    <p class="lead">Watch a video. Say if you liked it. Get paid.</p>
+
+    <div class="paybox">
+      <span class="pk">Waiting for you today</span>
+      <span class="pv">$129.73</span>
+      <span class="ps">3 videos &middot; about 10 minutes</span>
+    </div>
+
+    <div class="go-wrap">
+      <button type="button" class="go-btn" id="go-b">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        Start earning money
+      </button>
+      <p class="go-note">Turn your sound on. The first video starts straight away.</p>
+    </div>
+
+    <p class="mini">No bank details. Nothing to pay. You get paid after each video.</p>
+  </section>
+
+  <!-- ======================= player ======================= -->
+  <div class="stage ratio hide" id="stage">
+    <div id="yt"></div>
+    <div class="lid" id="lid"></div>
+    <div class="veil" id="veil">Loading advertisement&hellip;</div>
+    <div class="noskip" id="noskip">
+      <span class="tag">AD &middot; CANNOT BE SKIPPED</span>
+      <span class="left" id="left"></span>
+    </div>
+    <div class="pbar" id="pbar"></div>
+    <div class="start hide" id="start">
+      <b id="start-t">Ad review 2 of 3</b>
+      <button type="button" id="start-b">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        Play this ad
+      </button>
+    </div>
+  </div>
+
+  <!-- VSL stage, used on the last step -->
+  <div class="stage vsl hide" id="vstage">
+    <!-- The player id is stamped on by pricing.js for whichever price this
+         visitor is on, and the script is loaded by showClaim(). The Action
+         Button on every one of these videos must be set to
+         Show hidden content -> CSS Type: Class -> buy-sec -->
+    <vturb-smartplayer data-vturb style="display:block;margin:0 auto;width:100%;max-width:400px"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:125% 0 0;z-index:0;background-color:black"></div></vturb-smartplayer>
+    <div class="vsl-wait">Briefing is being prepared<br>please check back shortly</div>
+  </div>
+
+  <!-- ======================= ad step: progress + pay ======================= -->
+  <div id="prog" class="hide">
+    <div class="steps" id="steps"><i></i><i></i><i></i></div>
+    <div class="steprow">
+      <b id="step-t">Ad review 1 of 3</b>
+      <span>This review pays<b id="payv">$32.40</b></span>
+    </div>
+  </div>
+
+  <!-- ============ shown while the ad is playing, instead of the rating ============ -->
+  <div class="watching hide" id="watching">
+    <span class="wi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </span>
+    <b>Watch the advertisement</b>
+    <p>When it finishes, tell us what you thought of it. Your payment is added the second you answer.</p>
+  </div>
+
+  <!-- ======================= rating ======================= -->
+  <div class="ask hide" id="ask">
+    <b>Did this ad work on you?</b>
+    <p>There is no wrong answer. The advertiser is paying for an honest reaction.</p>
+    <div class="rate locked" id="rate">
+      <button type="button" data-v="up">
+        <svg viewBox="0 0 24 24"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10l4.5-7a2 2 0 0 1 3.4 2l-1.6 5H20a2 2 0 0 1 2 2.4l-1.5 7A2 2 0 0 1 18.5 21H7z"/></svg>
+        I liked this ad
+      </button>
+      <button type="button" data-v="down">
+        <svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10l4.5-7a2 2 0 0 1 3.4 2l-1.6 5H20a2 2 0 0 1 2 2.4l-1.5 7A2 2 0 0 1 18.5 21H7z"/></svg>
+        I did not like it
+      </button>
+    </div>
+    <p class="lockline" id="lockline">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Rating unlocks when the ad finishes
+    </p>
+  </div>
+
+  <!-- ======================= bonus ======================= -->
+  <div class="bonus hide" id="bonus">
+    <span class="kick">First-time reviewer bonus</span>
+    <h2 id="bonus-h">All three reviews accepted</h2>
+    <p class="was">Review earnings <s id="bonus-was">$129.73</s></p>
+    <p class="big" id="bonus-big">$129.73</p>
+    <span class="x3" id="bonus-x3">&times; 3 MULTIPLIER</span>
+    <p class="note">Your first session qualifies for the new reviewer multiplier. It is applied once,
+       to your opening balance only.</p>
+  </div>
+
+  <!-- ======================= claim ======================= -->
+  <div class="claim-head hide" id="claim">
+    <h1>Your balance is ready to claim</h1>
+    <p>Watch this short briefing to see how <b id="claim-amt">$389.19</b> is released, and how reviewers
+       move onto the higher paying panels.</p>
+  </div>
+
+  <!-- ======================= the offer ======================= -->
+  <section class="buy-sec">
+    <div class="cdown">
+      <span class="tl">Your balance is held for</span>
+      <span class="ring"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="arc" id="arcM" cx="22" cy="22" r="19"/></svg><b id="tm">20</b><em>MIN</em></span>
+      <span class="colon">:</span>
+      <span class="ring"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="arc" id="arcS" cx="22" cy="22" r="19"/></svg><b id="ts">00</b><em>SEC</em></span>
+    </div>
+
+    <!-- hrefs and prices are filled in by pricing.js from the chosen variant -->
+    <a class="buy-btn" data-buy href="https://www.jvzoo.com/b/119215/461127/99">
+      <span class="buy-main">Yes &mdash; Release My Balance &raquo;</span>
+      <span class="buy-sub">Just <span data-price>$19</span> One Time</span>
+    </a>
+    <a class="textlink" data-buy href="https://www.jvzoo.com/b/119215/461127/99">Release my balance &raquo;</a>
+
+    <p class="disclose">One time payment of <span data-price>$19</span>. No subscription, nothing that
+       renews, and no hidden fees later.</p>
+
+    <p class="guar">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 3.5v5c0 4.8-3.3 8.6-8 9.5-4.7-.9-8-4.7-8-9.5v-5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      <span><b>30-day money-back guarantee.</b> Email support or open a ticket with the processor and
+      you get every cent back.</span>
+    </p>
+
+    <!-- social proof lives here and nowhere else -->
+    <div class="proof">
+      <div class="proof-h"><b>Reviewers releasing their balance</b><span class="pill"><i></i>LIVE</span></div>
+      <div class="feed" id="feed"></div>
+      <p class="proof-f">A live sample of reviewers on this panel, shown with their permission and with
+        surnames shortened. Amounts are the balances those reviewers released on their own sessions.
+        What you earn depends on the ads you are shown and the reviews you complete &mdash; your result
+        will not be the same as theirs.</p>
+    </div>
+
+    <a class="buy-btn" data-buy href="https://www.jvzoo.com/b/119215/461127/99" style="margin-top:22px">
+      <span class="buy-main">Release My Balance &raquo;</span>
+      <span class="buy-sub">Just <span data-price>$19</span> One Time</span>
+    </a>
+  </section>
+
+  <!-- ======================= footer ======================= -->
+  <footer class="foot">
+  <div class="jvzoo-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">We want to clarify that JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.jvzoo.com/">JVZoo Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
+  <p>IntelliPay Research is a private market research company. It is <strong>not</strong> an employer, and nothing here is an offer of employment. Review rates, balances and timelines shown on this site are examples used to explain how the panel works, not a promise of what you will be paid. There is no guarantee that you will earn any particular amount, or anything at all.</p>
+  <p>Some material on this site is dramatised and may use actors, synthetic voices or synthetic imagery. This site is not part of, or endorsed by, Facebook, Google, YouTube, Snapchat, TikTok or any social media platform in any way. Nothing on this site is legal, tax or financial advice.</p>
+  <p style="margin:16px 0 10px">Copyright <span id="yr">2026</span> - IntelliPay Research. All Rights Reserved.</p>
+  <div class="links">
+    <a href="compliance.html">What We Sell</a> - <a href="privacy.html">Privacy Policy</a> -
+    <a href="terms.html">Terms &amp; Conditions</a> - <a href="ftc-disclaimer.html">FTC Disclaimer</a> -
+    <a href="refund.html">Refund Policy</a> -
+    <a href="support.html">Support</a> - <a href="https://support.jvzoo.com/">Billing Support</a>
+  </div>
+</footer>
+
+</div><!-- /shell -->
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============================ config ============================ */
+  /* ---- ad sets by country ----
+     Pay per position never changes, only which ads play, so the balance is the
+     same everywhere: 32.40 + 53.45 + 43.88 = 129.73, x3 = 389.19.
+     `start` is where the video begins, in seconds. */
+  var PAY   = [32.40, 53.45, 43.88];
+  var LABEL = ['Ad review 1 of 3', 'Ad review 2 of 3', 'Ad review 3 of 3'];
+
+  var REST = ['txp7YSCW53A', '16GdfkcMoB8'];   /* ads 2 and 3 of the default set */
+
+  var AD_SETS = {
+    DEFAULT: ['wOvLNADlDf4'].concat(REST),
+    CA: ['xVBxtR_izaA', 'HFh_BinAU1E', 'F7Nt4-DdRHQ'],
+    GB: [{ id:'BJNoeaN3Rvs', start:5 }, 'daUY7ui735A', 'wtjCKWhnQs0'],
+    AU: [{ id:'uog7PUNOaqo', start:28 }, 'f1XvfAiJSaA', 'kcNIFbGcoqU'],
+    NZ: [{ id:'uog7PUNOaqo', start:28 }, 'nOBHTYVd5mQ', { id:'JXs-jB0dbe4', start:4 }],
+
+    /* US states: their own ad first, then the usual two */
+    'US-CA': ['iZsjMYI55Ic'].concat(REST),
+    'US-TX': ['s_3zr045dU0'].concat(REST),
+    'US-FL': ['Oev3DwCGldc'].concat(REST),
+    'US-NY': ['KTK6tBSsYGk'].concat(REST),
+    'US-IL': ['Yp-BW1hyVsQ'].concat(REST),
+    'US-PA': ['QO-oo1vl4HA'].concat(REST),
+    'US-OH': ['FSla9sUCxEU'].concat(REST)
+  };
+
+  function buildSet(cc){
+    var raw = AD_SETS[cc]
+           || AD_SETS[String(cc || '').split('-')[0]]
+           || AD_SETS.DEFAULT;
+    return raw.map(function(v, i){
+      var o = (typeof v === 'string') ? { id:v } : v;
+      return { id:o.id, start:o.start || 0, pay:PAY[i], label:LABEL[i] };
+    });
+  }
+
+  var MULT = 3;
+
+  /* ---- self-hosted ads ----
+     window.LOCAL_ADS is loaded in the head from /panel/ads.js and may not exist.
+     An ad with an entry plays from our own MP4; everything else goes to YouTube. */
+  var localEntry = function(id){
+    var m = window.LOCAL_ADS;
+    if (!m || typeof m !== 'object') return null;
+    var e = m[id];
+    if (!e || typeof e !== 'object') return null;
+    return (e['1080'] || e['720'] || e['480']) ? e : null;
+  };
+  /* one file only, the smallest that suits this screen, so nothing extra is pulled */
+  var pickSrc = function(e){
+    if (!e) return '';
+    var w = window.innerWidth || 1280;
+    if (w <= 480) return e['480'] || e['720'] || e['1080'] || '';
+    if (w >= 1200) return e['1080'] || e['720'] || e['480'] || '';
+    return e['720'] || e['480'] || e['1080'] || '';
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {
+    get: function(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+    set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  var money = function(v){ return '$' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+
+  /* ---- ?reset=1 clears a session while testing (back to the front page) ---- */
+  if (new URLSearchParams(location.search).has('reset')) {
+    S.set('ip_step','0'); S.set('ip_bal','0'); S.set('ip_done','[]'); S.set('ip_go','0');
+    try { sessionStorage.removeItem('ip_deadline'); } catch(e){}
+    location.replace(location.pathname);
+    return;
+  }
+
+  /* ============================ state ============================ */
+  var ADS = buildSet(S.get('ip_geo', ''));
+
+  (function geo(){
+    /* ?geo=GB or ?geo=US-TX forces a set, and is remembered like a resolved one */
+    var forced = (location.search.match(/[?&]geo=([A-Za-z]{2}(?:-[A-Za-z]{2})?)/) || [])[1];
+    if (forced){
+      forced = forced.toUpperCase();
+      S.set('ip_geo', forced); ADS = buildSet(forced); return;
+    }
+    if (S.get('ip_geo', '')) return;          /* already locked for this session */
+
+    function apply(key){
+      S.set('ip_geo', key);
+      /* only swap while the reviewer is still on the intro */
+      /* and not once the first ad has been started — a slow lookup must not swap
+         the set (and its start offsets) under an ad that is already playing */
+      if ((parseInt(S.get('ip_step','0'),10) || 0) === 0 && S.get('ip_go','0') !== '1') ADS = buildSet(key);
+    }
+
+    /* country only — used if the state lookup is unavailable */
+    function byCountry(){
+      try {
+        fetch('/cdn-cgi/trace', { cache:'no-store' })
+          .then(function(r){ return r.text(); })
+          .then(function(t){
+            var m = t.match(/(?:^|\n)loc=([A-Z]{2})/);
+            apply(m ? m[1] : 'DEFAULT');
+          })
+          .catch(function(){});
+      } catch(e){}
+    }
+
+    /* our own worker, because Cloudflare's trace does not carry the US state */
+    try {
+      fetch('https://intellipay-geo.inforagroupllc.workers.dev/', { cache:'no-store' })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var cc = (j && j.country) || '';
+          if (!cc) return byCountry();
+          apply(cc === 'US' && j.region ? 'US-' + j.region : cc);
+        })
+        .catch(byCountry);
+    } catch(e){ byCountry(); }
+  })();
+
+  var step    = parseInt(S.get('ip_step','0'),10) || 0;   // 0..2 ads, 3 bonus, 4 claim
+  var bal     = parseFloat(S.get('ip_bal','0')) || 0;
+  var started = S.get('ip_go','0') === '1';               // has the front page been passed?
+  var done = [];
+  try { done = JSON.parse(S.get('ip_done','[]')) || []; } catch(e){ done = []; }
+
+  /* session reference, stable per visitor */
+  var ref = S.get('ip_ref','');
+  if (!ref) {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+    for (var ri=0; ri<4; ri++) r += A.charAt(Math.floor(Math.random()*A.length));
+    ref = 'IP-' + r + '-' + (1000 + Math.floor(Math.random()*9000));
+    S.set('ip_ref', ref);
+  }
+  var refEl = $('ref'); if (refEl) refEl.textContent = ref;
+
+  /* ============================ audio ============================ */
+  var AC = null;
+  var ctx = function(){
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      return AC;
+    } catch(e){ return null; }
+  };
+  /* SILENT primer — unlocks audio on a real gesture with nothing audible.
+     The ca-ching must only ever fire when money is actually credited. */
+  var primeAudio = function(){
+    var c = ctx(); if (!c) return;
+    try {
+      var o = c.createOscillator(), g = c.createGain();
+      g.gain.value = 0.00001;                 // inaudible
+      o.frequency.value = 440;
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.02);
+    } catch(e){}
+  };
+  var caching = function(){
+    var c = ctx(); if (!c) return;
+    try {
+      var t = c.currentTime;
+      // the drawer: a short filtered noise thump
+      var len = Math.floor(c.sampleRate * 0.12);
+      var buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for (var i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3);
+      var ns = c.createBufferSource(); ns.buffer = buf;
+      var nf = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 1900;
+      var ng = c.createGain(); ng.gain.value = 0.18;
+      ns.connect(nf); nf.connect(ng); ng.connect(c.destination); ns.start(t);
+      // two bells, the second a fifth above, slightly late — that is the "ching"
+      var bell = function(freq, at, vol){
+        var o = c.createOscillator(), g = c.createGain(), o2 = c.createOscillator();
+        o.type = 'triangle'; o.frequency.value = freq;
+        o2.type = 'sine';    o2.frequency.value = freq * 2.01;
+        g.gain.setValueAtTime(0.0001, t+at);
+        g.gain.exponentialRampToValueAtTime(vol, t+at+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t+at+0.9);
+        o.connect(g); o2.connect(g); g.connect(c.destination);
+        o.start(t+at); o2.start(t+at); o.stop(t+at+1); o2.stop(t+at+1);
+      };
+      bell(1318.5, 0.00, 0.22);   // E6
+      bell(1975.5, 0.075, 0.19);  // B6
+    } catch(e){}
+  };
+
+  /* ============================ balance ============================ */
+  var balEl = $('bal'), balV = $('bal-v'), balF = $('bal-f');
+  var paintBal = function(v){ balV.textContent = money(v); };
+  paintBal(bal);
+
+  var runUp = function(from, to, ms, el, cb){
+    var t0 = 0, over = false;         // t0 is taken from the first frame so the
+    var land = function(){            // clock always matches the rAF clock
+      if (over) return;
+      over = true;
+      el.textContent = money(to);
+      if (cb) cb();
+    };
+    var frame = function(now){
+      if (over) return;
+      if (!t0) t0 = now;
+      var p = Math.min(1, Math.max(0, (now-t0)/ms));
+      var e = 1 - Math.pow(1-p, 3);
+      el.textContent = money(from + (to-from)*e);
+      if (p < 1) requestAnimationFrame(frame); else land();
+    };
+    requestAnimationFrame(frame);
+    // if frames are throttled (background tab), still land on the number
+    setTimeout(land, ms + 900);
+  };
+
+  var credit = function(amount){
+    var from = bal; bal = Math.round((bal + amount)*100)/100;
+    S.set('ip_bal', String(bal));
+    caching();                        // money moved — this is the only place it may fire
+    balEl.classList.remove('hit'); void balEl.offsetWidth; balEl.classList.add('hit');
+    balF.textContent = '+' + money(amount);
+    balF.classList.remove('go'); void balF.offsetWidth; balF.classList.add('go');
+    runUp(from, bal, 900, balV);
+  };
+
+  /* ============================ toast ============================ */
+  var toastEl = $('toast'), toastT = null;
+  var toast = function(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2600);
+  };
+
+  /* ============================ the player ============================ */
+  var yt = null, ready = false, ended = false, poll = null, veilT = null, watchdog = null;
+  var lid = $('lid'), pbar = $('pbar'), left = $('left'), startBox = $('start');
+  /* the API swaps the #yt div for its own iframe, so look it up each time */
+  var ytHost = function(){ return $('yt'); };
+  var vid = null;                   /* the <video> for a self-hosted ad, when there is one */
+  var vidEnt = null;                /* its manifest entry */
+  var stallIv = null, stallAt = 0, stallSeen = -1, loadGuard = null, preNext = null, preLink = null;
+  var tapped = false;               /* has the reviewer pressed "Play this ad" for this ad? */
+  var direct = function(on){        /* let one tap reach YouTube's own play button */
+    var s = $('stage'); if (!s) return;
+    if (on) { s.classList.add('direct'); left.textContent = 'Tap the video to start'; }
+    else if (s.classList.contains('direct')) { s.classList.remove('direct'); left.textContent = ''; }
+  };
+
+  var buildPlayer = function(){
+    if (yt) return;
+    yt = new YT.Player('yt', {
+      width:'100%', height:'100%',
+      playerVars:{
+        controls:0, disablekb:1, modestbranding:1, rel:0, fs:0, playsinline:1, cc_load_policy:0,
+        iv_load_policy:3, origin:location.origin
+      },
+      events:{
+        onReady: function(){ ready = true; },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.ENDED) finish();
+          if (e.data === YT.PlayerState.PLAYING) {
+            clearTimeout(watchdog); startPoll();
+            direct(false); startBox.classList.add('hide');
+            setTimeout(function(){ if (veil) veil.classList.add('off'); }, 650);
+            preloadNext();            /* warm the next ad if it is one of ours */
+          }
+          if (e.data === YT.PlayerState.PAUSED && !ended) { try{ yt.playVideo(); }catch(x){} }
+        },
+        onError: function(){
+          // if the ad will not play here, do not trap the reviewer
+          toast('This ad could not load. Rating unlocked.');
+          finish();
+        }
+      }
+    });
+  };
+  // the API may already be up by the time this runs, in which case its
+  // ready callback has fired and will never fire again
+  window.onYouTubeIframeAPIReady = buildPlayer;
+  if (window.YT && window.YT.Player) buildPlayer();
+
+  var fmtClock = function(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ':' + (s%60 < 10 ? '0' : '') + (s%60);
+  };
+  /* duration / position, from whichever player is on screen */
+  var curDur = function(){
+    if (vid) {
+      if (isFinite(vid.duration) && vid.duration > 0) return vid.duration;
+      return (vidEnt && parseFloat(vidEnt.duration)) || 0;
+    }
+    if (yt && yt.getDuration) return yt.getDuration() || 0;
+    return 0;
+  };
+  var curTime = function(){
+    if (vid) return vid.currentTime || 0;
+    if (yt && yt.getCurrentTime) return yt.getCurrentTime() || 0;
+    return 0;
+  };
+  /* the one progress bar / countdown, shared by both players */
+  var paintProgress = function(){
+    var d = curDur() || 0, c = curTime() || 0;
+    if (!d) return;
+    /* an ad that starts partway in should still show a bar that fills from
+       empty and a countdown of what is actually left to watch */
+    var st = ADS[Math.min(step, ADS.length-1)].start || 0;
+    var span = Math.max(1, d - st), seen = Math.max(0, c - st);
+    pbar.style.width = Math.min(100, (seen / span) * 100) + '%';
+    left.textContent = fmtClock(d - c) + ' left';
+    if (d - c < 0.6) finish();
+  };
+  var startPoll = function(){
+    clearInterval(poll);
+    poll = setInterval(paintProgress, 250);
+  };
+
+  var stage = $('stage'), vstage = $('vstage'), intro = $('intro'), prog = $('prog'),
+      ask = $('ask'), bonus = $('bonus'), claim = $('claim');
+  var rate = $('rate'), lockline = $('lockline'), watching = $('watching'), veil = $('veil');
+
+  /* the ad is over: collapse the player away and leave the rating on its own */
+  var finish = function(){
+    if (ended) return;
+    ended = true;
+    clearInterval(poll); clearTimeout(watchdog); clearTimeout(loadGuard);
+    clearInterval(stallIv); stallIv = null;
+    pbar.style.width = '100%';
+    left.textContent = 'complete';
+    try { if (vid) vid.pause(); } catch(e){}
+    try { yt && yt.stopVideo && yt.stopVideo(); } catch(e){}
+    stage.classList.add('gone');
+    prog.classList.add('hide');
+    rate.classList.remove('locked');
+    watching.classList.add('hide');
+    ask.classList.remove('hide');
+    ask.classList.add('solo');
+    lockline.innerHTML = '<svg viewBox="0 0 24 24" style="stroke:#0f8a3d"><path d="M4 12.5l5.2 5.2L20 7"/></svg>' +
+                         '<span style="color:#0f8a3d">Ad complete &mdash; this review pays ' +
+                         money(ADS[Math.min(step, ADS.length-1)].pay) + '</span>';
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  /* ============================ steps ============================ */
+  var stepsEl = $('steps'), payv = $('payv'), stepT = $('step-t');
+
+  var paintSteps = function(){
+    var bars = stepsEl.children;
+    for (var i=0;i<bars.length;i++){
+      bars[i].className = i < step ? 'on' : (i === step ? 'now' : '');
+    }
+  };
+
+  /* ---- shared skip path: an ad that will not play must not trap the reviewer ---- */
+  var skipBroken = function(){
+    if (ended) return;
+    toast('This ad could not load. Rating unlocked.');
+    finish();
+  };
+
+  /* ---- self-hosted ad ---- */
+  var dropLocal = function(){
+    clearInterval(stallIv); stallIv = null;
+    clearTimeout(loadGuard); loadGuard = null;
+    if (vid) {
+      try { vid.pause(); } catch(e){}
+      try { vid.removeAttribute('src'); vid.load(); } catch(e){}
+      if (vid.parentNode) vid.parentNode.removeChild(vid);
+    }
+    vid = null; vidEnt = null;
+  };
+
+  /* warm the NEXT ad only, and only if it is one of ours */
+  var preloadNext = function(){
+    var nx = ADS[step+1];
+    if (!nx) return;
+    var url = pickSrc(localEntry(nx.id));
+    if (!url) return;
+    if (preLink && preLink.getAttribute('href') === url) return;
+    if (preLink && preLink.parentNode) preLink.parentNode.removeChild(preLink);
+    try {
+      preLink = document.createElement('link');
+      preLink.rel = 'preload';
+      preLink.setAttribute('as', 'video');
+      preLink.setAttribute('data-ad-preload', '1');
+      preLink.href = url;
+      document.head.appendChild(preLink);
+    } catch(e){ preLink = null; }
+    try {
+      preNext = document.createElement('video');   /* detached, never displayed */
+      preNext.preload = 'auto';
+      preNext.muted = true;
+      preNext.src = url;
+      preNext.load();
+    } catch(e2){ preNext = null; }
+  };
+
+  var watchStall = function(){
+    clearInterval(stallIv);
+    stallSeen = -1; stallAt = Date.now();
+    stallIv = setInterval(function(){
+      if (!vid || ended) return;
+      var c = vid.currentTime || 0;
+      if (c > stallSeen + 0.05) { stallSeen = c; stallAt = Date.now(); return; }
+      if (vid.paused) { stallAt = Date.now(); return; }   /* waiting on a tap, not stalled */
+      if (Date.now() - stallAt > 8000) { clearInterval(stallIv); stallIv = null; skipBroken(); }
+    }, 1000);
+  };
+
+  var playLocal = function(){
+    var ad = ADS[step], ent = localEntry(ad.id), url = pickSrc(ent);
+    if (!url) { playYT(); return; }      /* nothing usable in the manifest */
+    dropLocal();
+    vidEnt = ent;
+    var yh = ytHost(); if (yh) yh.style.display = 'none';
+    try { yt && yt.stopVideo && yt.stopVideo(); } catch(e){}   /* nothing from YouTube over ours */
+
+    var v = document.createElement('video');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('preload', 'auto');
+    v.setAttribute('disablepictureinpicture', '');
+    v.setAttribute('controlslist', 'nodownload noplaybackrate');
+    v.controls = false;                 /* same as the iframe: no controls at all */
+    try { v.disablePictureInPicture = true; } catch(e){}
+    if (ent.poster) v.poster = ent.poster;
+    /* sound on, exactly like the YouTube path — the ads are never muted */
+    /* honour the start offset once the file knows how long it is; a second
+       attempt on canplay covers a browser that drops the first seek */
+    var tries = 0;
+    var seekStart = function(){
+      var st = ad.start || 0;
+      if (!st || tries > 1) return;
+      if (v.currentTime >= st - 0.5) { tries = 2; return; }
+      tries++;
+      try { v.currentTime = Math.min(st, Math.max(0, (v.duration || st) - 0.3)); } catch(e){}
+    };
+    v.addEventListener('loadedmetadata', seekStart);
+    v.addEventListener('canplay', seekStart);
+    v.addEventListener('timeupdate', function(){ if (!ended) paintProgress(); });
+    v.addEventListener('playing', function(){
+      clearTimeout(watchdog); clearTimeout(loadGuard);
+      direct(false); startBox.classList.add('hide');
+      setTimeout(function(){ if (veil) veil.classList.add('off'); }, 650);
+      watchStall();
+      preloadNext();
+    });
+    v.addEventListener('ended', function(){ finish(); });
+    v.addEventListener('error', function(){ skipBroken(); });
+    /* the ad cannot be paused, any more than the YouTube one can */
+    v.addEventListener('pause', function(){
+      if (!ended && v.currentTime > 0 && !v.seeking) { try { v.play(); } catch(e){} }
+    });
+
+    v.src = url;
+    vid = v;
+    stage.insertBefore(v, lid);
+
+    var pr = null;
+    try { pr = v.play(); } catch(e){ pr = null; }
+    var refused = function(){
+      if (ended) return;
+      if (veil) veil.classList.add('off');          /* don't dim the tap-to-play button */
+      $('start-t').textContent = ad.label;
+      startBox.classList.remove('hide');
+    };
+    if (pr && typeof pr.then === 'function') pr.then(function(){}, refused);
+    /* belt and braces: if nothing is playing shortly, offer the play box */
+    clearTimeout(watchdog);
+    watchdog = setTimeout(function(){
+      if (!ended && vid && vid.paused) refused();
+    }, 2600);
+    /* a file that never even reports its length is treated as a dead ad */
+    clearTimeout(loadGuard);
+    loadGuard = setTimeout(function(){
+      if (!ended && vid === v && v.readyState < 1) skipBroken();
+    }, 15000);
+  };
+
+  var playYT = function(){
+    var id = ADS[step].id;
+    var yh = ytHost(); if (yh) yh.style.display = '';
+    var kick = function(){
+      try {
+        yt.loadVideoById({ videoId:id, startSeconds:(ADS[step].start || 0) });
+        yt.playVideo();
+      } catch(e){}
+      // if autoplay was refused, fall back to a tap-to-play lid
+      clearTimeout(watchdog);
+      watchdog = setTimeout(function(){
+        var st = -1; try { st = yt.getPlayerState(); } catch(e){}
+        if (st !== 1 && !ended) {
+          if (veil) veil.classList.add('off');   // don't dim the tap-to-play button
+          /* the reviewer already tapped our button and it still did not start:
+             this browser (iOS Safari) only plays on a tap inside the player */
+          if (tapped) { startBox.classList.add('hide'); direct(true); return; }
+          $('start-t').textContent = ADS[step].label;
+          startBox.classList.remove('hide');
+        }
+      }, 2600);
+    };
+    if (ready && yt) kick();
+    else {
+      var wait = setInterval(function(){
+        if (ready && yt){ clearInterval(wait); kick(); }
+      }, 200);
+      setTimeout(function(){ clearInterval(wait); }, 12000);
+    }
+  };
+
+  /* one of ours if the manifest has it, YouTube for everything else */
+  var play = function(){
+    if (!window.LOCAL_ADS_READY) { window.onLocalAds(play); return; }
+    if (localEntry(ADS[step].id)) playLocal(); else playYT();
+  };
+
+  var loadAd = function(autoplay){
+    ended = false;
+    tapped = false; direct(false);
+    dropLocal();
+    intro.classList.add('hide');
+    bonus.classList.add('hide'); claim.classList.add('hide'); vstage.classList.add('hide');
+    stage.classList.remove('hide','gone');
+    if (veil) {
+      veil.classList.remove('off');
+      clearTimeout(veilT);
+      veilT = setTimeout(function(){ veil.classList.add('off'); }, 4000);
+    }
+    prog.classList.remove('hide');
+    ask.classList.add('hide'); ask.classList.remove('solo');
+    watching.classList.remove('hide');
+    startBox.classList.add('hide');
+    rate.classList.add('locked');
+    var p = rate.querySelector('.picked'); if (p) p.classList.remove('picked');
+    lockline.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/>' +
+                         '<path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Rating unlocks when the ad finishes';
+    stepT.textContent = ADS[step].label;
+    payv.textContent = money(ADS[step].pay);
+    pbar.style.width = '0'; left.textContent = '';
+    paintSteps();
+    if (autoplay) play();
+    else { $('start-t').textContent = ADS[step].label; startBox.classList.remove('hide'); }
+  };
+
+  /* the one button on the front page */
+  $('go-b').addEventListener('click', function(){
+    primeAudio();                     // silent: unlocks audio on the gesture
+    started = true; S.set('ip_go','1');
+    loadAd(true);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* fallback play button inside the player lid */
+  $('start-b').addEventListener('click', function(){
+    primeAudio();
+    tapped = true;
+    startBox.classList.add('hide');
+    play();
+  });
+
+  // the lid swallows every click on the ad itself
+  lid.addEventListener('click', function(e){
+    e.preventDefault();
+    if (!ended) toast('This ad cannot be skipped.');
+  });
+
+  /* ---- rating ---- */
+  rate.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (!ended) {
+      toast('Please wait for the video to complete.');
+      rate.classList.remove('nope'); void rate.offsetWidth; rate.classList.add('nope');
+      return;
+    }
+    if (b.classList.contains('picked')) return;
+    b.classList.add('picked');
+    var ad = ADS[step];
+    done.push({ v:b.getAttribute('data-v'), pay:ad.pay });
+    S.set('ip_done', JSON.stringify(done));
+    credit(ad.pay);
+    toast('Review accepted. ' + money(ad.pay) + ' added to your balance.');
+    setTimeout(next, 1700);
+  });
+
+  var next = function(){
+    step++;
+    S.set('ip_step', String(step));
+    if (step < ADS.length) loadAd(true);
+    else showBonus();
+  };
+
+  /* ============================ bonus ============================ */
+  var sparks = function(host){
+    var cols = ['#c8952c','#ffd778','#ffffff','#7fd7a0'];
+    for (var i=0;i<34;i++){
+      (function(i){
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.style.background = cols[i % cols.length];
+        s.style.left = '50%'; s.style.top = '46%';
+        var a = Math.random()*Math.PI*2, r = 90 + Math.random()*190;
+        s.style.setProperty('--dx', Math.cos(a)*r + 'px');
+        s.style.setProperty('--dy', (Math.sin(a)*r - 40) + 'px');
+        s.style.setProperty('--rot', (Math.random()*720-360) + 'deg');
+        host.appendChild(s);
+        setTimeout(function(){ s.classList.add('go'); }, 40 + i*12);
+        setTimeout(function(){ s.remove(); }, 2200 + i*12);
+      })(i);
+    }
+  };
+
+  var showBonus = function(){
+    intro.classList.add('hide');
+    stage.classList.add('hide'); prog.classList.add('hide'); ask.classList.add('hide');
+    watching.classList.add('hide');
+    bonus.classList.remove('hide');
+
+    var base = bal;
+    $('bonus-was').textContent = money(base);
+    $('bonus-big').textContent = money(base);
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    setTimeout(function(){
+      var x3 = $('bonus-x3');
+      x3.classList.remove('slam'); void x3.offsetWidth; x3.classList.add('slam');
+      caching();                                   // money about to move
+      sparks(bonus);
+      var target = Math.round(base*MULT*100)/100;
+      runUp(base, target, 1500, $('bonus-big'), function(){
+        bal = target;
+        S.set('ip_bal', String(bal));
+        S.set('ip_step','4');
+        step = 4;
+        caching();
+        balEl.classList.remove('hit'); void balEl.offsetWidth; balEl.classList.add('hit');
+        paintBal(bal);
+        $('bonus-h').textContent = 'Balance tripled';
+        setTimeout(showClaim, 1100);
+      });
+      runUp(base, Math.round(base*MULT*100)/100, 1500, balV);
+    }, 900);
+  };
+
+  /* ============================ claim ============================ */
+  var showClaim = function(){
+    intro.classList.add('hide');
+    stage.classList.add('hide'); prog.classList.add('hide'); ask.classList.add('hide');
+    watching.classList.add('hide');
+    bonus.classList.add('hide');
+    claim.classList.remove('hide');
+    vstage.classList.remove('hide');
+    /* one player, for this visitor's price only, and not a moment earlier */
+    if (window.loadPricedPlayer) window.loadPricedPlayer();
+    $('claim-amt').textContent = money(bal);
+    startCountdown();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  /* ---- 20 minute countdown on the offer ---- */
+  var cdIv = null;
+  var startCountdown = function(){
+    var KEY = 'ip_deadline', SPAN = 20*60*1000, end = 0;
+    try { end = parseInt(sessionStorage.getItem(KEY),10) || 0; } catch(e){}
+    if (!end || end - Date.now() > SPAN) {
+      end = Date.now() + SPAN;
+      try { sessionStorage.setItem(KEY, String(end)); } catch(e){}
+    }
+    var C = 2*Math.PI*19, arcM = $('arcM'), arcS = $('arcS');
+    arcM.style.strokeDasharray = C; arcS.style.strokeDasharray = C;
+    var tick = function(){
+      var leftMs = Math.max(0, end - Date.now());
+      var s = Math.floor(leftMs/1000), m = Math.floor(s/60), ss = s%60;
+      $('tm').textContent = m < 10 ? '0'+m : m;
+      $('ts').textContent = ss < 10 ? '0'+ss : ss;
+      arcM.style.strokeDashoffset = C * (1 - m/20);
+      arcS.style.strokeDashoffset = C * (1 - ss/60);
+      if (leftMs <= 0) clearInterval(cdIv);
+    };
+    tick(); clearInterval(cdIv); cdIv = setInterval(tick, 1000);
+  };
+
+  /* ============================ social proof (offer only) ============================ */
+  var NAMES = ['Debbie R.','Dale W.','Karen M.','Gary P.','Brenda L.','Ron S.','Sandra K.','Kenneth B.',
+               'Linda T.','Doug H.','Cheryl A.','Wayne M.','Donna P.','Glenn T.','Patricia S.','Terry L.',
+               'Theresa G.','Larry F.','Gail W.','Curtis J.','Rhonda B.','Dennis A.','Marcia D.','Rodney K.',
+               'Joanne F.','Marvin H.','Vicki S.','Stanley O.','Diane H.','Bruce N.'];
+  var CITIES = ['Toledo, OH','Fort Worth, TX','Buffalo, NY','Mesa, AZ','Dayton, OH','Macon, GA',
+                'Spokane, WA','Erie, PA','Lubbock, TX','Flint, MI','Mobile, AL','Boise, ID',
+                'Rockford, IL','Salem, OR','Augusta, GA','Topeka, KS'];
+  var HUE = ['#8d6e63','#5c6bc0','#26a69a','#ef6c00','#7e57c2','#2e7d32','#c2185b','#455a64','#00838f','#6d4c41'];
+  var tint = function(s){ var h=0; for (var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%997; return HUE[h%HUE.length]; };
+  var pick = function(a){ return a[Math.floor(Math.random()*a.length)]; };
+  var ago = function(sec){
+    if (sec < 45) return 'just now';
+    var m = Math.round(sec/60);
+    if (m < 60) return m + (m === 1 ? ' min ago' : ' mins ago');
+    var h = Math.round(m/60);
+    return h + (h === 1 ? ' hr ago' : ' hrs ago');
+  };
+  var feed = $('feed'), rows = [], proofIv = null, ageIv = null;
+  var addFeed = function(ageSec){
+    var nm = pick(NAMES);
+    var amt = Math.round((148 + Math.random()*392) * 100) / 100;   // believable band
+    var d = document.createElement('div');
+    d.className = 'led';
+    d.innerHTML = '<span class="a" style="background:' + tint(nm) + '">' + nm.charAt(0) + '</span>' +
+      '<span class="n">' + nm + '<small>' + pick(CITIES) + '</small></span>' +
+      '<span class="v">' + money(amt) + '<small class="t">' + ago(ageSec) + '</small></span>';
+    feed.insertBefore(d, feed.firstChild);
+    rows.unshift({ el:d, born: Date.now() - ageSec*1000 });
+    while (feed.children.length > 40) { feed.removeChild(feed.lastChild); rows.pop(); }
+  };
+  var ageAll = function(){
+    for (var i=0;i<rows.length;i++){
+      var t = rows[i].el.querySelector('.t');
+      if (t) t.textContent = ago((Date.now() - rows[i].born)/1000);
+    }
+  };
+  var startProof = function(){
+    if (proofIv) return;
+    for (var i=9;i>=0;i--) addFeed(40 + i*i*14 + Math.floor(Math.random()*50));
+    var loop = function(){
+      addFeed(0);
+      proofIv = setTimeout(loop, 4200 + Math.floor(Math.random()*5600));
+    };
+    proofIv = setTimeout(loop, 5000 + Math.floor(Math.random()*4000));
+    ageIv = setInterval(ageAll, 15000);
+  };
+  /* only run the feed once the offer is actually visible */
+  var sec = document.querySelector('.buy-sec');
+  var watchProof = function(){
+    if (getComputedStyle(sec).display !== 'none') startProof();
+  };
+  watchProof();
+  new MutationObserver(watchProof).observe(sec, {attributes:true, attributeFilter:['style','class']});
+  setInterval(watchProof, 1500);
+
+  /* ============================ boot ============================ */
+  if (!started)        { intro.classList.remove('hide'); }
+  else if (step >= 4)  { showClaim(); }
+  else if (step === 3) { showBonus(); }
+  else                 { loadAd(false); }
+
+  /* the offer can be previewed with ?reveal=true; VTurb re-stamps
+     display:none !important after load, so this carries !important */
+  var q = (new URLSearchParams(location.search).get('reveal')||'').toLowerCase();
+  if (q === 'true' || q === '1') {
+    var hold = function(){
+      if (getComputedStyle(sec).display === 'none') sec.style.setProperty('display','block','important');
+    };
+    hold();
+    new MutationObserver(hold).observe(sec, {attributes:true, attributeFilter:['style','class']});
+  }
+})();
+</script>
+
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script>
+    ;(function(){
+      if(window.__JVZ_B_LINK_INIT__)return;window.__JVZ_B_LINK_INIT__=true;
+      if(typeof URL==='undefined'||typeof URLSearchParams==='undefined'||typeof MutationObserver==='undefined')return;
+      const REWRITE_ENABLED=true,ALWAYS_PASS=new Set(['aid','coupon']),DEBOUNCE_MS=200,IFRAME_CLEANUP_MS=10000;
+      const ALLOWED_HOSTNAMES=Object.freeze(['www.jvzoo.com','i.jvzoo.com','jvzoo.com']);
+      const PARAM_KEY_PATTERN=/^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$/;
+      window.__JVZ__=window.__JVZ__||{updating:false,pageFired:false,pendingUpdateCount:0};
+      const qp=new URLSearchParams(window.location.search),pageParams=new URLSearchParams();
+      for(const[key,value]of qp.entries()){const kL=key.toLowerCase();if(kL==='aid'||kL==='tid'||kL==='coupon')pageParams.set(kL,value);else pageParams.set(key,value)}
+      const aidRaw=pageParams.get('aid');
+      function parseJVZUrl(url){try{const trimmed=url&&url.trim();if(trimmed&&/^\/\/+/.test(trimmed)){const t=new URL('https:'+trimmed);if(!ALLOWED_HOSTNAMES.includes(t.hostname.toLowerCase()))return null}const u=new URL(url,window.location.href);const h=u.hostname.toLowerCase();const isB=/^\/[bB]\//.test(u.pathname);if(!ALLOWED_HOSTNAMES.includes(h)){if(isB){const r=new URL('https://www.jvzoo.com'+u.pathname+u.search+u.hash);const m=r.pathname.match(/^\/(?:[bB]\/)?(\d+)\/(\d+)(?:\/(\d+))?(?:[\/? #]|$)/);if(m)return{url:r,funnelId:m[1],productId:m[2],buttonId:m[3]||null}}return null}const m=u.pathname.match(/^\/(?:[bB]\/)?(\d+)\/(\d+)(?:\/(\d+))?(?:[\/? #]|$)/);if(!m)return null;return{url:u,funnelId:m[1],productId:m[2],buttonId:m[3]||null}}catch(e){return null}}
+      function findFirstIdsOnPage(){const nodes=document.querySelectorAll('a[href*="jvzoo.com"],a[href^="/b/"],a[href^="/B/"],img[src*="jvzoo.com"]');for(const el of nodes){const url=el.getAttribute('href')||el.getAttribute('src');if(!url)continue;const info=parseJVZUrl(url);if(info)return{funnelId:info.funnelId,productId:info.productId}}return null}
+      function fireClickOnce(){if(window.__JVZ__.pageFired||!aidRaw||aidRaw.trim()==='')return;let ids=findFirstIdsOnPage();let pid=ids&&ids.productId;if(!pid)return;try{const cu=new URL('https://www.jvzoo.com/c/'+encodeURIComponent(aidRaw)+'/'+pid);pageParams.forEach((v,k)=>cu.searchParams.set(k,v));const f=document.createElement('iframe');f.src=cu.toString();f.style.cssText='width:0;height:0;border:0;position:absolute;left:-9999px;top:-9999px;';let c=false;const cl=()=>{if(c)return;c=true;try{f.remove()}catch(_){}};f.onload=cl;f.onerror=cl;setTimeout(cl,IFRAME_CLEANUP_MS);(document.body||document.documentElement).appendChild(f);window.__JVZ__.pageFired=true}catch(e){}}
+      function buildParams(orig,overlay,shouldOverlay){const r=new URLSearchParams(),seen=new Map();const add=(k,v)=>{if(!PARAM_KEY_PATTERN.test(k))return;const kL=k.toLowerCase();const ex=seen.get(kL);if(ex!==undefined)r.delete(ex);r.set(k,v);seen.set(kL,k)};orig.forEach((v,k)=>add(k,v));overlay.forEach((v,k)=>{const kL=k.toLowerCase();if(kL==='tid')return;if(ALWAYS_PASS.has(kL)||shouldOverlay)add(k,v)});return r}
+      function updateBuyLinks(){if(window.__JVZ__.updating)return;window.__JVZ__.updating=true;try{document.querySelectorAll('a[href*="jvzoo.com"]:not([data-jvz-processed]),a[href^="/b/"]:not([data-jvz-processed]),a[href^="/B/"]:not([data-jvz-processed])').forEach(a=>{const href=a.getAttribute('href');if(!href)return;const info=parseJVZUrl(href);if(!info)return;try{const nu=new URL(info.url.origin+info.url.pathname);nu.search=buildParams(info.url.searchParams,pageParams,REWRITE_ENABLED).toString();if(info.url.hash)nu.hash=info.url.hash;const nh=nu.toString();if(href!==nh)a.setAttribute('href',nh);a.dataset.jvzProcessed='true';a.dataset.jvzLastHref=nh}catch(e){}})}finally{window.__JVZ__.updating=false;if(window.__JVZ__.pendingUpdateCount>0){window.__JVZ__.pendingUpdateCount=0;setTimeout(()=>updateBuyLinks(),0)}}}
+      function debounce(fn,d){let t=null;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d)}}
+      function init(){updateBuyLinks();fireClickOnce();const hm=debounce(()=>updateBuyLinks(),DEBOUNCE_MS);const ob=new MutationObserver(recs=>{if(window.__JVZ__.updating){window.__JVZ__.pendingUpdateCount++;return}let u=false;for(const r of recs){if(r.type==='attributes'&&r.attributeName==='href'&&r.target instanceof Element){const wp=r.target.dataset.jvzProcessed==='true';const h=r.target.getAttribute('href')||'';if(wp){if(h!==(r.target.dataset.jvzLastHref||'')){r.target.removeAttribute('data-jvz-processed');r.target.removeAttribute('data-jvz-last-href');u=true;break}}else{if(parseJVZUrl(h)){u=true;break}}}for(const n of r.addedNodes){if(!(n instanceof Element))continue;const ls='a[href*="jvzoo.com"],a[href^="/b/"],a[href^="/B/"]';if((n.matches&&n.matches(ls))||(n.querySelector&&n.querySelector(ls))){u=true;break}}if(u)break}if(u)hm()});const attach=(retries=0)=>{if(!document.body){if(retries<50)setTimeout(()=>attach(retries+1),10);return}ob.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})};attach()}
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+    })();
+</script>
+<img src="https://i.jvzoo.com/119215/461127/99" width="1" height="1" alt="" />
+</body></html>

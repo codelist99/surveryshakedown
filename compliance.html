@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head><script data-jvz-button-params="20261215">
+/* Forward supplied affiliate attribution to current and dynamically added JVZoo buy links. */
+;(function () {
+  if (window.__JVZ_BUTTON_PARAMS__) return;
+  window.__JVZ_BUTTON_PARAMS__ = true;
+  const params = new Map();
+  new URLSearchParams(location.search).forEach(function (value, key) {
+    key = key.toLowerCase();
+    if ((key === 'aid' || key === 'tid') && value.trim()) params.set(key, value);
+  });
+  if (!params.size) return;
+  function rewrite(anchor) {
+    if (!anchor || !anchor.getAttribute) return;
+    try {
+      const url = new URL(anchor.getAttribute('href'), location.href);
+      if (!/^(?:www\.|checkout\.|i\.)?jvzoo\.com$/i.test(url.hostname) || !/^\/b\//i.test(url.pathname)) return;
+      params.forEach(function (value, key) {
+        Array.from(url.searchParams.keys()).forEach(function (existing) {
+          if (existing.toLowerCase() === key) url.searchParams.delete(existing);
+        });
+        url.searchParams.set(key, value);
+      });
+      if (anchor.href !== url.href) anchor.setAttribute('href', url.href);
+    } catch (_) {}
+  }
+  function scan(root) {
+    if (root.matches && root.matches('a[href]')) rewrite(root);
+    if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(rewrite);
+  }
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      if (record.type === 'attributes') rewrite(record.target);
+      else record.addedNodes.forEach(scan);
+    });
+  }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['href']});
+  ['pointerdown', 'click', 'auxclick'].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      const target = event.target.closest && event.target.closest('a[href]');
+      if (target) rewrite(target);
+    }, true);
+  });
+  scan(document);
+})();
+
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What IntelliPay Research Sells &middot; IntelliPay Research</title>
+<meta name="description" content="A plain statement of what IntelliPay Research sells: paid market research panel access for $19 one time, the optional upgrades offered after purchase, the 30-day refund policy, and how to reach support.">
+<meta name="theme-color" content="#0b3d6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   IntelliPay Research — product / compliance statement. Sober and
+   factual: what is sold, by whom, for how much, what the guarantee is,
+   and how to get support. Not a sales page. House palette and type are
+   the same as the upsell pages so it reads as one site.
+   ===================================================================== */
+:root{--ink:#111a24;--navy:#0b3d6b;--navy2:#1565a8;--mut:#6b7580;--line:#e2e6ea;
+  --green:#0f8a3d;--gold:#c8952c;--wash:#f6f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,-apple-system,system-ui,"Segoe UI",sans-serif;color:var(--ink);
+  background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:var(--navy2)}
+
+/* ---- bar ---- */
+.bar{background:var(--navy);color:#dfe6ef;border-bottom:3px solid var(--gold)}
+.bar div{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:9px;
+  font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.bar .m{width:20px;height:20px;border-radius:5px;background:#fff;color:var(--navy);flex:none;
+  display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:0}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* ---- head ---- */
+.head{padding:34px 0 6px}
+.kick{font-size:11px;font-weight:700;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(26px,6.2vw,36px);
+  line-height:1.18;letter-spacing:-.01em;margin-top:10px;color:var(--navy)}
+.upd{font-size:13px;color:var(--mut);margin-top:12px}
+.lead{font-size:16.5px;color:#333d47;margin-top:18px}
+.lead+.lead{margin-top:12px}
+
+/* ---- sections ---- */
+section{padding:34px 0 0}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(20px,4.6vw,25px);
+  line-height:1.25;color:var(--navy);margin-bottom:10px}
+h3{font-size:16px;font-weight:700;margin-bottom:4px}
+p{font-size:15.5px;color:#333d47;margin-bottom:12px}
+ul{margin:0 0 12px 0;padding-left:20px}
+li{font-size:15.5px;color:#333d47;margin-bottom:7px}
+.note{font-size:14.5px;color:var(--mut)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.wash{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:20px}
+
+/* ---- steps ---- */
+.steps{list-style:none;padding:0;display:grid;gap:12px;margin-top:4px}
+.steps li{margin:0;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:14px;font-weight:700;margin-bottom:10px}
+.steps p{margin:0;font-size:15px}
+
+/* ---- price ---- */
+.fe{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+.fe .amt{font-family:"Source Serif 4",Georgia,serif;font-size:38px;font-weight:700;
+  color:var(--navy);line-height:1}
+.fe .when{font-size:14.5px;color:var(--mut)}
+
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:14.5px}
+caption{text-align:left;font-size:14.5px;color:var(--mut);padding-bottom:10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+td.p{white-space:nowrap;font-weight:700;color:var(--navy)}
+tbody tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+dl{margin:0}
+dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;
+  margin-top:14px}
+dt:first-child{margin-top:0}
+dd{font-size:15.5px;color:#333d47;margin:3px 0 0 0}
+
+.flag{border-left:3px solid var(--gold);padding-left:14px;margin-bottom:12px}
+.flag p:last-child{margin-bottom:0}
+
+@media (min-width:720px){
+  .head{padding:48px 0 6px}
+  section{padding:42px 0 0}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .card,.wash{padding:26px}
+}
+
+footer{max-width:760px;margin:200px auto 0;padding:26px 20px 40px;border-top:1px solid var(--line);
+  text-align:center}
+footer p{font-size:11px;color:rgba(100,100,100,.55);line-height:1.7;margin-bottom:12px}
+footer a{color:rgba(100,100,100,.65)}
+footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
+.buy{display:block;background:var(--green);color:#fff;text-decoration:none;text-align:center;
+  font-size:18px;font-weight:700;border-radius:11px;padding:16px;margin-top:18px;
+  box-shadow:0 8px 20px rgba(15,138,61,.24)}
+.buy:hover{background:#0c7232}
+.buynote{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="bar"><div><span class="m">iP</span>IntelliPay Research</div></div>
+
+<div class="wrap">
+
+  <div class="head">
+    <p class="kick">Product statement</p>
+    <h1>What IntelliPay Research sells, and what it costs</h1>
+    <p class="upd">Last updated 14 October 2026</p>
+    <p class="lead">IntelliPay Research is a private market research company. We run a paid research
+      panel. Members watch video advertisements and submit their honest written reactions to them, and
+      are paid a set rate for each review that is accepted.</p>
+    <p class="lead">This page exists so that anyone &mdash; a buyer, a payment processor or a compliance
+      reviewer &mdash; can see in plain language exactly what is being sold, for how much, by whom, what
+      the guarantee is and how to get help. There is nothing to buy on this page.</p>
+  </div>
+
+  <section>
+    <h2>What this is, and what it is not</h2>
+    <div class="wash flag">
+      <p><strong>This is paid research participation.</strong> Advertisers pay for honest reactions to
+        their video advertisements before and after those advertisements run. Members of our panel give
+        those reactions and are paid per accepted review.</p>
+      <p><strong>This is not a job.</strong> It is not employment, not a wage, not a salary and not a
+        contract of work. There are no set hours, no obligation to complete any number of reviews, and no
+        guaranteed income. Nobody is hired. IntelliPay Research is not an employer and makes no offer of
+        employment.</p>
+      <p><strong>We are not connected to anyone else.</strong> IntelliPay Research is a private company.
+        It is not a government programme or agency, and it is not part of, endorsed by or affiliated with
+        Facebook, Google, YouTube, Snapchat, TikTok or any other social media or advertising platform.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Watch</h3><p>A short video advertisement is shown to you in the member area, with
+        a brief explaining what the advertiser wants to learn from it.</p></li>
+      <li><b>2</b><h3>Review</h3><p>You answer the questions and write your honest reaction in your own
+        words. Reviews that are blank, copied or clearly not about the advertisement are rejected.</p></li>
+      <li><b>3</b><h3>Get paid</h3><p>Each accepted review is credited at the rate shown on its brief.
+        Credited amounts sit as pending until the next release window, then are paid out.</p></li>
+    </ol>
+    <p class="note" style="margin-top:14px">Rates differ from brief to brief, and are set by the
+      advertiser who commissioned the research. Any rate, balance or total shown anywhere on this site is
+      an example used to explain how the panel works. It is not a prediction or a promise of what you
+      will be paid, and there is no guarantee that you will be paid anything at all.</p>
+  </section>
+
+  <section>
+    <h2>What you get for $19</h2>
+    <div class="card">
+      <p class="fe"><span class="amt">$19</span>
+        <span class="when">One time, charged once at checkout. Nothing renews.</span></p>
+      <a class="buy" href="https://www.jvzoo.com/b/119215/461127/99">Get panel access &mdash; $19</a>
+      <p class="buynote">Secure checkout handled by JVZoo. 30-day money-back guarantee.</p>
+      <p>The $19 purchase is access to the IntelliPay Research panel. It is charged a single time. It is
+        not a subscription, there is no trial that converts into a charge, and there is no recurring
+        billing of any kind on this product.</p>
+      <p>Access is delivered immediately after purchase, as a member area at
+        <a href="https://intellipayresearch.com/jvz/members/">JVZoo member area</a>. Inside it
+        you get:</p>
+      <ul>
+        <li>A reviewer dashboard showing your logged reviews and your pending and released balances.</li>
+        <li>A session history table where you record each session you run.</li>
+        <li>A getting-started checklist that walks you through your first session.</li>
+        <li>A written guide to how the panel works, step by step.</li>
+        <li>Instructions on running a session and writing a review that will be accepted, including what
+          gets a review rejected and a self-check to use before submitting.</li>
+        <li>A payouts section explaining the release cycle, why a balance sits as pending and what to do
+          if a release is late, plus a payout record to log what you have been paid.</li>
+      </ul>
+      <p style="margin-bottom:0">If you do not receive your access details, contact support and we will
+        send them to you.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Optional upgrades offered after purchase</h2>
+    <p>After the $19 purchase, you are shown a series of optional upgrades. Each one is presented on its
+      own page with its price stated, and each one can be declined by clicking the decline link on that
+      page. They are one-click purchases: if you accept one, it is charged to the payment method you used
+      at checkout, as a separate one-time charge.</p>
+    <div class="tscroll">
+      <table>
+        <caption>Every item below is optional. Declining all of them does not reduce or affect your panel
+          access in any way, and you will never be charged for one you did not accept.</caption>
+        <thead>
+          <tr><th scope="col">Upgrade</th><th scope="col">Price</th><th scope="col">What it changes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Elite Membership</td><td class="p">$149</td>
+            <td>Access to confidential, pre-release campaigns, which are briefs for advertisements that
+              have not been published yet and are held under confidentiality.</td></tr>
+          <tr><td>Daily Earnings Limit</td><td class="p">$99</td>
+            <td>Lifts the cap on how many reviews you may submit per day, from 3 a day to 30 a day.</td></tr>
+          <tr><td>Faster Payouts</td><td class="p">$95</td>
+            <td>Your accepted reviews are released 1&ndash;2 days after a session instead of waiting for
+              the standard release batch.</td></tr>
+          <tr><td>Monthly Income</td><td class="p">$69</td>
+            <td>A recurring monthly set of briefs, so that sessions are offered to you each month rather
+              than one at a time.</td></tr>
+          <tr><td>Automated Income</td><td class="p">$67</td>
+            <td>Tooling that prepares and queues your review sessions for you, so less of each session is
+              done by hand.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These are one-time charges, not subscriptions. None of them is required to use the panel, and none
+      of them changes the rate an advertiser pays for a review or guarantees that you will earn anything.
+      The same 30-day money-back guarantee applies to each of them.</p>
+  </section>
+
+  <section>
+    <h2>Refund policy</h2>
+    <div class="wash">
+      <p><strong>30 days, money back.</strong> If you are not satisfied with the $19 panel access or with
+        any optional upgrade you accepted, ask for a refund within 30 days of that purchase and it will be
+        returned to you. You do not need to give a reason.</p>
+      <p>Purchases and refunds are processed by JVZoo, the payment gateway for this site. You can
+        request a refund or any other order support through JVZoo directly at
+        <a href="https://support.jvzoo.com/">support.jvzoo.com</a>,
+        or by emailing our support team, in which case we pass the request to JVZoo for you.</p>
+      <p style="margin-bottom:0">Refunds are returned to the payment method used at checkout. Each charge
+        &mdash; the $19 and each upgrade accepted &mdash; is refundable on its own.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sales-page format</h2><p>The front-end and all five upsells use text sales letters. No video sales letter is used on these sales pages. Legacy video and test URLs redirect to the same text offers for every visitor.</p><h2>Who you are buying from, and how to reach us</h2>
+    <div class="card">
+      <dl>
+        <dt>Company</dt>
+        <dd>IntelliPay Research, a private market research company.</dd>
+        <dt>Websites</dt>
+        <dd><a href="https://intellipayresearch.com/jvz/">intellipay-jvzoo.pages.dev</a></dd>
+        <dt>Member area</dt>
+        <dd><a href="https://intellipayresearch.com/jvz/members/">JVZoo member area</a></dd>
+        <dt>Support</dt>
+        <dd><a href="mailto:support@intellipayresearch.com">support@intellipayresearch.com</a> &mdash;
+          most messages are answered within one business day, and billing and refund requests are handled
+          first. See the <a href="support.html">support page</a> for what to include.</dd>
+        <dt>Billing and order support</dt>
+        <dd>JVZoo, the payment gateway, at
+          <a href="https://support.jvzoo.com/">support.jvzoo.com</a>.
+          Charges appear on your statement through JVZoo.</dd>
+        <dt>Policies</dt>
+        <dd><a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms &amp; Conditions</a>
+          and <a href="ftc-disclaimer.html">FTC Disclaimer</a>.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>What we will never do</h2>
+    <ul>
+      <li>We will never ask you for a bank password, a card PIN or online banking login details.</li>
+      <li>We will never charge you for an upgrade you declined, or bill you on a recurring basis for the
+        $19 panel access or for any of the upgrades listed above.</li>
+      <li>We will never ask you to pay a fee in order to be paid for a review.</li>
+      <li>We will never tell you what you are going to earn, because we do not know and cannot know.</li>
+      <li>We will never present a rate, balance or example figure as a promise of your results.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <div class="jvzoo-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">We want to clarify that JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.jvzoo.com/">JVZoo Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
+  <p>IntelliPay Research is a private market research company. It is <strong>not</strong> an employer, and nothing here is an offer of employment. Review rates, balances, campaign counts and timelines shown on this page are examples used to explain how the panel works, not a promise of what you will be paid. There is no guarantee that you will earn any particular amount, or anything at all.</p>
+  <p>Testimonials, case studies and examples found on this page are not intended to represent or guarantee that anyone will achieve the same or similar results. Individual experiences are not typical. Some material on this site is dramatised and may use actors, synthetic voices or synthetic imagery. This site is not part of, or endorsed by, Facebook, Google, YouTube, Snapchat, TikTok or any social media platform in any way.</p>
+  <p>Disclaimer: Nothing on this site is legal, tax or financial advice. All content on this website, including but not limited to text, images and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification or theft, whether intentional or unintentional, is strictly prohibited.</p>
+  <p style="margin:14px 0 10px">Copyright <span id="yr">2026</span> - IntelliPay Research. All Rights Reserved.</p>
+  <div class="links">
+    <a href="privacy.html">Privacy Policy</a> - <a href="terms.html">Terms &amp; Conditions</a> -
+    <a href="ftc-disclaimer.html">FTC Disclaimer</a> - <a href="refund.html">Refund Policy</a> -
+    <a href="support.html">Support</a> -
+    <a href="https://support.jvzoo.com/">Billing Support</a>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
