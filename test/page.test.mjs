@@ -140,3 +140,155 @@ test('an upsell cannot charge without a verified checkout session', async () => 
   await purchase({ method: 'POST', headers: {}, body: { product: 'upsell1' } }, response);
   assert.equal(response.statusCode, 401);
 });
+
+test('all five one-click products charge once and advance in order', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  const chargeAmounts = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    const body = target.includes('/transactions')
+      ? { data: { transactions: [{
+          id: 'front-payment-all', amount: 19,
+          fan: { email: 'all@example.com', name: 'All Offers' }
+        }] } }
+      : target.includes('/payment-methods')
+        ? { data: { payment_methods: [{ id: 'payment-method-all', is_default: true }] } }
+        : target.includes('/customers?')
+          ? { data: { customers: [{ id: 'customer-all', email: 'all@example.com' }] } }
+          : (() => {
+              chargeAmounts.push(JSON.parse(options.body).amount_cents);
+              return { data: { status: 'succeeded', transaction_id: `upgrade-${chargeAmounts.length}` } };
+            })();
+    return { ok: true, status: 200, json: async () => body };
+  };
+
+  const completeResponse = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'front-payment-all' } }, completeResponse);
+  let cookie = completeResponse.getHeader('set-cookie');
+  const sequence = [
+    ['upsell1', '/upsell2'], ['upsell2', '/upsell3'], ['upsell3', '/upsell4'],
+    ['upsell4', '/upsell5'], ['upsell5', '/thank-you']
+  ];
+
+  for (const [product, next] of sequence) {
+    const response = responseRecorder();
+    await purchase({ method: 'POST', headers: { cookie }, body: { product } }, response);
+    assert.equal(response.statusCode, 200);
+    assert.equal(JSON.parse(response.body).next, next);
+    cookie = response.getHeader('set-cookie');
+  }
+  assert.deepEqual(chargeAmounts, [9900, 9900, 9500, 6900, 6700]);
+});
+
+test('a Commas 400 charge rejection is attempted once and returned as a payment decline', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  const previousWarn = console.warn;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  console.warn = () => {};
+  t.after(() => {
+    global.fetch = previousFetch;
+    console.warn = previousWarn;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  let chargeCalls = 0;
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes('/transactions')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { transactions: [{ id: 'front-decline', amount: 19, fan: { email: 'decline@example.com' } }] } })
+    };
+    if (target.includes('/customers?')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { customers: [{ id: 'customer-decline', email: 'decline@example.com' }] } })
+    };
+    if (target.includes('/payment-methods')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { payment_methods: [{ id: 'method-decline', is_default: true }] } })
+    };
+    chargeCalls += 1;
+    assert.equal(JSON.parse(options.body).amount_cents, 9900);
+    return {
+      ok: false,
+      status: 400,
+      json: async () => ({ status: 'error', message: 'The card was declined.', request_id: 'safe-request-id' })
+    };
+  };
+
+  const completeResponse = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'front-decline' } }, completeResponse);
+  const response = responseRecorder();
+  await purchase({
+    method: 'POST',
+    headers: { cookie: completeResponse.getHeader('set-cookie') },
+    body: { product: 'upsell1' }
+  }, response);
+  assert.equal(response.statusCode, 402);
+  assert.equal(JSON.parse(response.body).error, 'The card was declined.');
+  assert.equal(chargeCalls, 1);
+});
+
+test('an idempotency replay advances without charging twice', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  const previousWarn = console.warn;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  console.warn = () => {};
+  t.after(() => {
+    global.fetch = previousFetch;
+    console.warn = previousWarn;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  let chargeCalls = 0;
+  global.fetch = async url => {
+    const target = String(url);
+    if (target.includes('/transactions')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { transactions: [{ id: 'front-replay', amount: 19, fan: { email: 'replay@example.com' } }] } })
+    };
+    if (target.includes('/customers?')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { customers: [{ id: 'customer-replay', email: 'replay@example.com' }] } })
+    };
+    if (target.includes('/payment-methods')) return {
+      ok: true, status: 200,
+      json: async () => ({ data: { payment_methods: [{ id: 'method-replay', is_default: true }] } })
+    };
+    chargeCalls += 1;
+    return {
+      ok: false,
+      status: 409,
+      json: async () => ({ status: 'error', message: 'This charge request was already processed.', request_id: 'replay-request-id' })
+    };
+  };
+
+  const completeResponse = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'front-replay' } }, completeResponse);
+  const response = responseRecorder();
+  await purchase({
+    method: 'POST',
+    headers: { cookie: completeResponse.getHeader('set-cookie') },
+    body: { product: 'upsell1' }
+  }, response);
+  assert.equal(response.statusCode, 200);
+  assert.equal(JSON.parse(response.body).next, '/upsell2');
+  assert.equal(chargeCalls, 1);
+});
