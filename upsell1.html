@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your Order &middot; IntelliPay Research</title>
+<meta name="theme-color" content="#0b3d6b">
+
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f2f3f5;color:#111;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+
+.top{display:flex;align-items:center;justify-content:space-between;max-width:520px;
+  margin:0 auto;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e5e8}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#0b3d6b}
+.brand i{width:26px;height:26px;border-radius:6px;background:#0b3d6b;color:#fff;display:grid;place-items:center;
+  font:800 11px/1 Arial,Helvetica,sans-serif;font-style:normal;box-shadow:inset 0 -2px 0 #c8952c}
+.sec{display:flex;align-items:center;gap:5px;font-size:12px;color:#5f6368}
+.sec svg{width:13px;height:13px;fill:#5f6368}
+
+.col{max-width:520px;margin:0 auto;background:#fff;padding:14px 16px 24px}
+@media (min-width:521px){ .col{border-left:1px solid #e3e5e8;border-right:1px solid #e3e5e8} }
+
+h1{margin:13px 0 6px;font-size:23px;line-height:1.22;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+
+/* the product, as an item card */
+.item{display:flex;gap:12px;align-items:center;border:1px solid #dadce0;border-radius:10px;
+  padding:10px 12px 10px 8px;margin:0 0 12px}
+.item img,.item .badge{flex:0 0 auto;width:96px;height:auto}
+.item .badge{width:80px;margin-left:4px}
+.it h2{margin:0 0 4px;font-size:16px;line-height:1.25;font-weight:700}
+.it .sub{margin:0 0 4px;font-size:13.5px;color:#3c4043;line-height:1.35}
+.pop{margin:0;font-size:12.5px;color:#1e8e3e;font-weight:600}
+
+.sum{margin:12px 0 12px;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#3c4043}
+.row s{color:#80868b}
+.row .ok{color:#1e8e3e;font-weight:700}
+.row .warn{color:#b06000;font-weight:600;white-space:nowrap}
+.row .warn:before{content:"\26A0\FE0E";margin-right:4px}
+.row.tot{border-top:1px solid #dadce0;margin-top:4px;padding-top:8px;font-weight:700;color:#111;font-size:15px}
+
+.buy{display:block;width:100%;text-align:center;text-decoration:none;background:#ffd814;border:1px solid #fcd200;
+  color:#0f1111;border-radius:100px;padding:15px 12px;font:700 17px/1.25 inherit;font-family:inherit;cursor:pointer;
+  box-shadow:0 2px 5px rgba(213,217,217,.6)}
+.buy:active{background:#f7ca00}
+.buy.two{padding:12px 12px 11px}
+.buy.two b{display:block;font-size:18px;line-height:1.25}
+.buy.two > span{display:block;margin-top:3px;font-size:13px;font-weight:500;color:#3d3500}
+.rec{margin:0 0 7px;font-size:15px;font-weight:700;color:#202124}
+.hold{margin:0 0 10px;text-align:center;font-size:13px;color:#7a4a00}
+.hold b{font-variant-numeric:tabular-nums}
+.note{margin:10px 0 0;text-align:center;font-size:12.5px;color:#5f6368}
+.decline2{display:block;text-align:center;margin:100px 4px 4px;font-size:13px;color:#0b5eaa;line-height:1.4}
+
+/* ================= screen 0: account check ================= */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lkPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes lkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes riseSoft{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#s0{min-height:calc(100vh - 51px)}
+.scan{padding:22px 0 10px}
+.sh2{margin:0 0 16px}
+.sh2 h1{margin:0;font-size:21px;line-height:1.25}
+.rows{list-style:none;margin:0 0 16px;padding:0;border:1px solid #dadce0;border-radius:10px;overflow:hidden}
+.rows li{display:flex;align-items:center;gap:11px;padding:14px}
+.rows li:not(.in){display:none}
+.rows li.in{animation:riseSoft .6s cubic-bezier(.22,.61,.36,1) both}
+.rows li+li{border-top:1px solid #eceff1}
+.rows .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2.5px solid #dadce0;
+  border-top-color:#1a73e8;animation:spin .7s linear infinite;position:relative}
+.rows .k{flex:1 1 auto;font-size:15px;color:#202124}
+.rows .v{flex:0 0 auto;font-size:14px;font-weight:700;opacity:0;transition:opacity .45s ease}
+.rows li.ok .ic{animation:none;border:0;background:#1e8e3e}
+.rows li.ok .ic:after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.rows li.ok .v{opacity:1;color:#1e8e3e}
+.rows li.bad{background:#fdf2f1}
+.rows li.bad .ic{animation:none;border:0;background:#d93025}
+.rows li.bad .ic:after{content:"!";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font:700 14px/1 Arial,Helvetica,sans-serif}
+.rows li.bad .k{font-weight:700}
+.rows li.bad .v{opacity:1;color:#c5221f}
+.bar{height:6px;background:#eceff1;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1a73e8;transition-property:width;transition-timing-function:linear}
+.scan.done .bar i{background:#1e8e3e}
+
+/* ================= screen 1: public board only ================= */
+.risk{background:#fdf2f1;border:1px solid #f1c3bd;border-radius:10px;padding:16px 14px 10px;margin:14px 0 14px}
+.rk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d93025;color:#fff;
+  font:700 21px/1 Arial,Helvetica,sans-serif;box-shadow:0 0 0 6px #f9d9d6}
+.risk h1{margin:12px 0 5px;font-size:24px;line-height:1.2;color:#a50e0e}
+.risk h1 span{white-space:nowrap}
+.risk p{margin:0 0 7px;font-size:14.5px;color:#5f2120;line-height:1.4}
+.risk ul{list-style:none;margin:0;padding:0}
+.risk li{position:relative;padding:4px 0 4px 26px;font-size:14.5px;color:#5f2120;line-height:1.35}
+.risk li:before{content:"\2715";position:absolute;left:4px;top:4px;color:#d93025;font-weight:700}
+.risk li b{color:#a50e0e}
+
+/* ================= screen 2: do you qualify ================= */
+.qh{margin:14px 0 4px}
+.qp{margin:0 0 12px;font-size:14.5px;color:#3c4043}
+.proof{margin:0 0 14px;padding:10px 12px;border-left:3px solid #c8952c;background:#fbf7ee;border-radius:0 8px 8px 0;
+  font-size:13.5px;color:#4a3a14;line-height:1.45}
+.proof p{margin:0}
+.proof p+p{margin-top:5px}
+.qcard{border:1px solid #dadce0;border-radius:12px;padding:16px 14px 14px}
+.qn{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:12px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;color:#5f6368}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#dadce0}
+.dots i.on{background:#1e8e3e}
+.qt{margin:0 0 14px;font-size:19px;line-height:1.3;font-weight:700;text-wrap:balance;min-height:50px}
+.qcard.swap .qt{animation:riseSoft .4s cubic-bezier(.22,.61,.36,1) both}
+.qno{display:block;margin:12px auto 0;background:none;border:0;font:500 14px/1.3 inherit;font-family:inherit;
+  color:#5f6368;text-decoration:underline;cursor:pointer}
+
+/* ================= screen 3: you qualify ================= */
+.locked{text-align:center;padding:10px 4px 4px}
+.lk{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1e8e3e;
+  box-shadow:0 0 0 7px #e3f3e8;margin:6px 0 12px}
+.lk svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.lk path{stroke-dasharray:1;stroke-dashoffset:0}
+.locked h1{margin:0 0 8px;font-size:23px}
+.locked p{margin:0 0 14px;font-size:15px;color:#3c4043}
+.gets{list-style:none;margin:0 0 6px;padding:12px 14px;background:#f6f8f9;border-radius:8px}
+.gets li{position:relative;padding:3px 0 3px 26px;font-size:14px;color:#202124}
+.gets li:before{content:"\2713";position:absolute;left:4px;top:3px;color:#1e8e3e;font-weight:700}
+
+/* screens build top to bottom */
+#s1.anim .rk,#s3.anim .lk{animation:lkPop .6s cubic-bezier(.2,1.5,.4,1) both}
+#s1.anim .risk h1{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) .45s both}
+#s1.anim .risk p{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) .95s both}
+#s1.anim .risk li{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) both}
+#s1.anim .risk li:nth-child(1){animation-delay:1.45s}
+#s1.anim .risk li:nth-child(2){animation-delay:1.9s}
+#s1.anim .risk li:nth-child(3){animation-delay:2.35s}
+#s1.anim .rec{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) 2.95s both}
+#s1.anim .item{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) 3.3s both}
+#s1.anim #step1{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) 3.65s both}
+#s3.anim .lk path{animation:lkDraw .5s ease-out .45s both}
+#s3.anim .locked h1{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) .9s both}
+#s3.anim .locked p{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) 1.3s both}
+#s3.anim .gets{animation:riseSoft .5s cubic-bezier(.22,.61,.36,1) 1.65s both}
+#s3.anim .gets li{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) both}
+#s3.anim .gets li:nth-child(1){animation-delay:1.85s}
+#s3.anim .gets li:nth-child(2){animation-delay:2.3s}
+#s3.anim .gets li:nth-child(3){animation-delay:2.75s}
+#s3.anim .after{animation:riseSoft .65s cubic-bezier(.22,.61,.36,1) 3.35s both}
+@media (prefers-reduced-motion:reduce){
+  .rows li.in,.qcard.swap .qt,#s1.anim *,#s3.anim *,#s1.anim .rk,#s3.anim .lk{animation:none !important}
+}
+
+@media (max-width:380px){
+  .col{padding:10px 14px 22px}
+  h1{font-size:20px}
+  .item{padding:8px 10px 8px 6px;gap:10px}
+  .item img{width:80px}
+  .it h2{font-size:15px}
+  .buy{padding:13px 10px;font-size:16px}
+  .risk{padding:13px 12px 8px}
+  .risk h1{font-size:21px;margin-top:9px}
+  .risk li,.risk p{font-size:13.5px}
+  .risk li{padding:3px 0 3px 24px}
+  .rec{margin-bottom:5px;font-size:14px}
+  .qt{font-size:17.5px}
+}
+
+footer{max-width:760px;margin:400px auto 0;padding:26px 20px 40px;border-top:1px solid #e3e5e8;
+  text-align:center;font-size:11px;line-height:1.6;color:#8a929b}
+footer p{margin:0 0 10px}
+footer a{color:#8a929b;white-space:nowrap}
+footer .links{font-size:11.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>IP</i>IntelliPay Research</span>
+  <span class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>Secure checkout</span>
+</header>
+
+<main class="col">
+
+
+<section id="s0">
+  <div class="scan" id="scan">
+    <div class="sh2"><h1 id="scanH">Checking your account&hellip;</h1></div>
+    <ul class="rows" aria-live="polite">
+      <li data-ok="1"><span class="ic" aria-hidden="true"></span><span class="k">Member account</span><span class="v">Active</span></li>
+      <li data-ok="1"><span class="ic" aria-hidden="true"></span><span class="k">Today&rsquo;s reviews</span><span class="v">Done</span></li>
+      <li data-ok="1"><span class="ic" aria-hidden="true"></span><span class="k">Payout details</span><span class="v">Attached</span></li>
+      <li data-ok="0"><span class="ic" aria-hidden="true"></span><span class="k">Account setup</span><span class="v">Not finished</span></li>
+    </ul>
+    <div class="bar"><i id="scanBar"></i></div>
+  </div>
+</section>
+
+
+<section id="s1" hidden>
+  <div class="risk">
+    <span class="rk" aria-hidden="true">!</span>
+    <h1>Your account <span>isn&rsquo;t finished</span> yet.</h1>
+    <p>A few things still have to be done on your account before it&rsquo;s fully set up. If they aren&rsquo;t done right:</p>
+    <ul>
+      <li><b>One missing step</b> can hold your whole account back</li>
+      <li><b>One wrong setting</b> means less from the same work</li>
+      <li><b>Most new members never knew</b> these steps existed</li>
+    </ul>
+  </div>
+
+  <p class="rec">That&rsquo;s why we recommend&hellip;</p>
+
+  <div class="item">
+    <svg class="badge" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="16" fill="#0b3d6b"/><rect x="4" y="80" width="88" height="12" rx="0" fill="#0b3d6b"/><path d="M4 84h88v-4H4z" fill="#c8952c"/><circle cx="48" cy="36" r="17" fill="none" stroke="#c8952c" stroke-width="2.5"/><text x="48" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#c8952c">IP</text><text x="48" y="70" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.5" letter-spacing=".4" fill="#fff">DONE FOR YOU</text></svg>
+    <div class="it">
+      <h2>Done For You Account</h2>
+      <p class="sub">Our team finishes your account for you.</p>
+      <p class="pop">Every step, done right</p>
+    </div>
+  </div>
+
+  <a class="buy" href="#confirm" id="step1">Yes, Do It For Me</a>
+</section>
+
+
+<section id="s3" hidden>
+  <div class="locked">
+    <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" pathLength="1"/></svg></span>
+    <h1>Your account is being handled.</h1>
+    <p>Our team will finish every step on your account, so <b>nothing is held back</b>.</p>
+  </div>
+
+  <ul class="gets">
+    <li>Every step done for you</li>
+    <li>Every setting checked</li>
+    <li>Nothing for you to fill in</li>
+  </ul>
+
+  <div class="after">
+    <div class="sum">
+      <div class="row"><span>Your account &middot; Done for you</span><span class="ok">Reserved</span></div>
+    </div>
+
+    <p class="hold">We&rsquo;re holding your spot for <b class="cdT">5:00</b></p>
+
+    <a class="buy two" href="#purchase" data-commas-product="upsell1" data-next="/upsell2">
+      <b>Yes, Finish My Account For Me</b>
+      <span>30 Day Money Back Guarantee &mdash; $99 One Time</span>
+    </a>
+
+    <a class="decline2" id="decline" href="/upsell2" data-next-offer="/upsell2">No, I&rsquo;ll finish my account myself and figure it out on my own.</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="processor-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">Payments on this site are securely processed by Commas. Commas provides payment processing for these products and does not endorse, approve, or review the products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.commas.com/">Commas Billing Support</a> · <a href="/support.html">IntelliPay Product Support</a></p></div>
+  <p>IntelliPay Research is a private market research company. It is <strong>not</strong> an employer, and nothing here is an offer of employment. Review rates, balances, campaign counts and timelines shown on this page are examples used to explain how the panel works, not a promise of what you will be paid. There is no guarantee that you will earn any particular amount, or anything at all.</p>
+  <p>Testimonials, case studies and examples found on this page are not intended to represent or guarantee that anyone will achieve the same or similar results. Individual experiences are not typical. Some material on this site is dramatised and may use actors, synthetic voices or synthetic imagery. This site is not part of, or endorsed by, Facebook, Google, YouTube, Snapchat, TikTok or any social media platform in any way.</p>
+  <p>Disclaimer: Nothing on this site is legal, tax or financial advice. All content on this website, including but not limited to text, images and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification or theft, whether intentional or unintentional, is strictly prohibited.</p>
+  <p style="margin:14px 0 10px">Copyright <span id="yr">2026</span> - IntelliPay Research. All Rights Reserved.</p>
+  <div class="links">
+    <a href="/privacy.html">Privacy Policy</a> - <a href="/terms.html">Terms &amp; Conditions</a> -
+    <a href="/ftc-disclaimer.html">FTC Disclaimer</a> - <a href="/refund.html">Refund Policy</a> -
+    <a href="/support.html">Support</a> -
+    <a href="https://support.commas.com/">Billing Support</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var y = $('yr'); if (y) y.textContent = new Date().getFullYear();
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ab = function(ev){ try { if (window.abTrack) window.abTrack(ev); } catch(e){} };
+  var S = [$('s0'), $('s1'), $('s3')], HASH = ['', '#setup', '#confirm'];
+
+  function show(n, play){
+    for (var i = 0; i < S.length; i++) S[i].hidden = i !== n;
+    window.scrollTo(0, 0);
+    S[n].classList.remove('anim');
+    if (play && !still) { void S[n].offsetWidth; S[n].classList.add('anim'); }
+    if (n === 2) ab('price');
+  }
+  function goTo(n){
+    show(n, true);
+    try { history.pushState({s:n}, '', location.pathname + location.search + HASH[n]); } catch(x){}
+  }
+
+  /* ---------- screen 0: rows land one by one, the last one is locked ---------- */
+  function scan(){
+    show(0, false);
+    var box = $('scan'), rows = box.querySelectorAll('.rows li'), bar = $('scanBar'), i = 0;
+    var STEP = still ? 120 : 1150;
+    bar.style.transitionDuration = (rows.length * STEP + 200) + 'ms';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width = '100%'; }); });
+    (function next(){
+      if (i >= rows.length) {
+        box.classList.add('done');
+        $('scanH').textContent = 'Account check complete';
+        setTimeout(function(){ show(1, true); }, still ? 300 : 1500);
+        return;
+      }
+      var r = rows[i++];
+      r.classList.add('in');
+      setTimeout(function(){ r.classList.add(r.getAttribute('data-ok') === '1' ? 'ok' : 'bad'); next(); }, STEP);
+    })();
+  }
+
+  $('step1').addEventListener('click', function(e){ e.preventDefault(); ab('step1'); goTo(2); });
+
+  window.addEventListener('popstate', route);
+  function route(){
+    var n = HASH.indexOf(location.hash);
+    if (n > 0) show(n, true); else scan();
+  }
+  route();
+
+  /* ---------- five minute hold ---------- */
+  var KEY = 'ip_up1_dfy_deadline', SPAN = 5 * 60 * 1000, end = 0;
+  try { end = parseInt(localStorage.getItem(KEY), 10) || 0; } catch(e){}
+  if (end && (end <= Date.now() + 1000 || end - Date.now() > SPAN)) end = 0;
+  if (!end) { end = Date.now() + SPAN; try { localStorage.setItem(KEY, String(end)); } catch(e){} }
+  var cds = document.querySelectorAll('.cdT');
+  (function tick(){
+    var t = Math.floor(Math.max(0, end - Date.now()) / 1000), m = Math.floor(t / 60), s = t % 60;
+    for (var i = 0; i < cds.length; i++) cds[i].textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    setTimeout(tick, 1000);
+  })();
+
+  /* ---------- keep the order params on the way to upsell 2 ---------- */
+  var dec = $('decline');
+  if (dec && location.search) {
+    try {
+      var u = new URL(dec.href), p = new URLSearchParams(location.search);
+      p.forEach(function(v, k){ if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      dec.href = u.toString();
+    } catch (e) {}
+  }
+})();
+</script>
+
+
+<script src="/funnel.js"></script>
+</body></html>

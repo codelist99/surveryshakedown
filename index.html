@@ -1,50 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script data-jvz-button-params="20261215">
-/* Forward supplied affiliate attribution to current and dynamically added JVZoo buy links. */
-;(function () {
-  if (window.__JVZ_BUTTON_PARAMS__) return;
-  window.__JVZ_BUTTON_PARAMS__ = true;
-  const params = new Map();
-  new URLSearchParams(location.search).forEach(function (value, key) {
-    key = key.toLowerCase();
-    if ((key === 'aid' || key === 'tid') && value.trim()) params.set(key, value);
-  });
-  if (!params.size) return;
-  function rewrite(anchor) {
-    if (!anchor || !anchor.getAttribute) return;
-    try {
-      const url = new URL(anchor.getAttribute('href'), location.href);
-      if (!/^(?:www\.|checkout\.|i\.)?jvzoo\.com$/i.test(url.hostname) || !/^\/b\//i.test(url.pathname)) return;
-      params.forEach(function (value, key) {
-        Array.from(url.searchParams.keys()).forEach(function (existing) {
-          if (existing.toLowerCase() === key) url.searchParams.delete(existing);
-        });
-        url.searchParams.set(key, value);
-      });
-      if (anchor.href !== url.href) anchor.setAttribute('href', url.href);
-    } catch (_) {}
-  }
-  function scan(root) {
-    if (root.matches && root.matches('a[href]')) rewrite(root);
-    if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(rewrite);
-  }
-  new MutationObserver(function (records) {
-    records.forEach(function (record) {
-      if (record.type === 'attributes') rewrite(record.target);
-      else record.addedNodes.forEach(scan);
-    });
-  }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['href']});
-  ['pointerdown', 'click', 'auxclick'].forEach(function (type) {
-    document.addEventListener(type, function (event) {
-      const target = event.target.closest && event.target.closest('a[href]');
-      if (target) rewrite(target);
-    }, true);
-  });
-  scan(document);
-})();
-
-</script>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>IntelliPay Research &mdash; Paid Ad Review Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +326,7 @@ window.PRICE_CFG = {
   variants: {
     '19': { price:'$19', player:'6ad00f179b7becf84d5c1b25',
       stream:'6ad00eddcf93fbce1a95db22',
-      link:'https://www.jvzoo.com/b/119215/461127/99' }
+      link:'https://commas.com/checkout/4Np37SA6uVCg6a' }
   }
 };
 </script>
@@ -540,11 +495,11 @@ window.PRICE_CFG = {
     </div>
 
     <!-- hrefs and prices are filled in by pricing.js from the chosen variant -->
-    <a class="buy-btn" data-buy href="https://www.jvzoo.com/b/119215/461127/99">
+    <a class="buy-btn" data-buy href="https://commas.com/checkout/4Np37SA6uVCg6a">
       <span class="buy-main">Yes &mdash; Release My Balance &raquo;</span>
       <span class="buy-sub">Just <span data-price>$19</span> One Time</span>
     </a>
-    <a class="textlink" data-buy href="https://www.jvzoo.com/b/119215/461127/99">Release my balance &raquo;</a>
+    <a class="textlink" data-buy href="https://commas.com/checkout/4Np37SA6uVCg6a">Release my balance &raquo;</a>
 
     <p class="disclose">One time payment of <span data-price>$19</span>. No subscription, nothing that
        renews, and no hidden fees later.</p>
@@ -565,7 +520,7 @@ window.PRICE_CFG = {
         will not be the same as theirs.</p>
     </div>
 
-    <a class="buy-btn" data-buy href="https://www.jvzoo.com/b/119215/461127/99" style="margin-top:22px">
+    <a class="buy-btn" data-buy href="https://commas.com/checkout/4Np37SA6uVCg6a" style="margin-top:22px">
       <span class="buy-main">Release My Balance &raquo;</span>
       <span class="buy-sub">Just <span data-price>$19</span> One Time</span>
     </a>
@@ -573,10 +528,10 @@ window.PRICE_CFG = {
 
   <!-- ======================= footer ======================= -->
   <footer class="foot">
-  <div class="jvzoo-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+  <div class="processor-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
 <p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">We want to clarify that JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.jvzoo.com/">JVZoo Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">Payments on this site are securely processed by Commas. Commas provides payment processing for these products and does not endorse, approve, or review the products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.commas.com/">Commas Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
   <p>IntelliPay Research is a private market research company. It is <strong>not</strong> an employer, and nothing here is an offer of employment. Review rates, balances and timelines shown on this site are examples used to explain how the panel works, not a promise of what you will be paid. There is no guarantee that you will earn any particular amount, or anything at all.</p>
   <p>Some material on this site is dramatised and may use actors, synthetic voices or synthetic imagery. This site is not part of, or endorsed by, Facebook, Google, YouTube, Snapchat, TikTok or any social media platform in any way. Nothing on this site is legal, tax or financial advice.</p>
   <p style="margin:16px 0 10px">Copyright <span id="yr">2026</span> - IntelliPay Research. All Rights Reserved.</p>
@@ -584,7 +539,7 @@ window.PRICE_CFG = {
     <a href="compliance.html">What We Sell</a> - <a href="privacy.html">Privacy Policy</a> -
     <a href="terms.html">Terms &amp; Conditions</a> - <a href="ftc-disclaimer.html">FTC Disclaimer</a> -
     <a href="refund.html">Refund Policy</a> -
-    <a href="support.html">Support</a> - <a href="https://support.jvzoo.com/">Billing Support</a>
+    <a href="support.html">Support</a> - <a href="https://support.commas.com/">Billing Support</a>
   </div>
 </footer>
 
@@ -1349,26 +1304,4 @@ window.PRICE_CFG = {
 </script>
 
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
-<script>
-    ;(function(){
-      if(window.__JVZ_B_LINK_INIT__)return;window.__JVZ_B_LINK_INIT__=true;
-      if(typeof URL==='undefined'||typeof URLSearchParams==='undefined'||typeof MutationObserver==='undefined')return;
-      const REWRITE_ENABLED=true,ALWAYS_PASS=new Set(['aid','coupon']),DEBOUNCE_MS=200,IFRAME_CLEANUP_MS=10000;
-      const ALLOWED_HOSTNAMES=Object.freeze(['www.jvzoo.com','i.jvzoo.com','jvzoo.com']);
-      const PARAM_KEY_PATTERN=/^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$/;
-      window.__JVZ__=window.__JVZ__||{updating:false,pageFired:false,pendingUpdateCount:0};
-      const qp=new URLSearchParams(window.location.search),pageParams=new URLSearchParams();
-      for(const[key,value]of qp.entries()){const kL=key.toLowerCase();if(kL==='aid'||kL==='tid'||kL==='coupon')pageParams.set(kL,value);else pageParams.set(key,value)}
-      const aidRaw=pageParams.get('aid');
-      function parseJVZUrl(url){try{const trimmed=url&&url.trim();if(trimmed&&/^\/\/+/.test(trimmed)){const t=new URL('https:'+trimmed);if(!ALLOWED_HOSTNAMES.includes(t.hostname.toLowerCase()))return null}const u=new URL(url,window.location.href);const h=u.hostname.toLowerCase();const isB=/^\/[bB]\//.test(u.pathname);if(!ALLOWED_HOSTNAMES.includes(h)){if(isB){const r=new URL('https://www.jvzoo.com'+u.pathname+u.search+u.hash);const m=r.pathname.match(/^\/(?:[bB]\/)?(\d+)\/(\d+)(?:\/(\d+))?(?:[\/? #]|$)/);if(m)return{url:r,funnelId:m[1],productId:m[2],buttonId:m[3]||null}}return null}const m=u.pathname.match(/^\/(?:[bB]\/)?(\d+)\/(\d+)(?:\/(\d+))?(?:[\/? #]|$)/);if(!m)return null;return{url:u,funnelId:m[1],productId:m[2],buttonId:m[3]||null}}catch(e){return null}}
-      function findFirstIdsOnPage(){const nodes=document.querySelectorAll('a[href*="jvzoo.com"],a[href^="/b/"],a[href^="/B/"],img[src*="jvzoo.com"]');for(const el of nodes){const url=el.getAttribute('href')||el.getAttribute('src');if(!url)continue;const info=parseJVZUrl(url);if(info)return{funnelId:info.funnelId,productId:info.productId}}return null}
-      function fireClickOnce(){if(window.__JVZ__.pageFired||!aidRaw||aidRaw.trim()==='')return;let ids=findFirstIdsOnPage();let pid=ids&&ids.productId;if(!pid)return;try{const cu=new URL('https://www.jvzoo.com/c/'+encodeURIComponent(aidRaw)+'/'+pid);pageParams.forEach((v,k)=>cu.searchParams.set(k,v));const f=document.createElement('iframe');f.src=cu.toString();f.style.cssText='width:0;height:0;border:0;position:absolute;left:-9999px;top:-9999px;';let c=false;const cl=()=>{if(c)return;c=true;try{f.remove()}catch(_){}};f.onload=cl;f.onerror=cl;setTimeout(cl,IFRAME_CLEANUP_MS);(document.body||document.documentElement).appendChild(f);window.__JVZ__.pageFired=true}catch(e){}}
-      function buildParams(orig,overlay,shouldOverlay){const r=new URLSearchParams(),seen=new Map();const add=(k,v)=>{if(!PARAM_KEY_PATTERN.test(k))return;const kL=k.toLowerCase();const ex=seen.get(kL);if(ex!==undefined)r.delete(ex);r.set(k,v);seen.set(kL,k)};orig.forEach((v,k)=>add(k,v));overlay.forEach((v,k)=>{const kL=k.toLowerCase();if(kL==='tid')return;if(ALWAYS_PASS.has(kL)||shouldOverlay)add(k,v)});return r}
-      function updateBuyLinks(){if(window.__JVZ__.updating)return;window.__JVZ__.updating=true;try{document.querySelectorAll('a[href*="jvzoo.com"]:not([data-jvz-processed]),a[href^="/b/"]:not([data-jvz-processed]),a[href^="/B/"]:not([data-jvz-processed])').forEach(a=>{const href=a.getAttribute('href');if(!href)return;const info=parseJVZUrl(href);if(!info)return;try{const nu=new URL(info.url.origin+info.url.pathname);nu.search=buildParams(info.url.searchParams,pageParams,REWRITE_ENABLED).toString();if(info.url.hash)nu.hash=info.url.hash;const nh=nu.toString();if(href!==nh)a.setAttribute('href',nh);a.dataset.jvzProcessed='true';a.dataset.jvzLastHref=nh}catch(e){}})}finally{window.__JVZ__.updating=false;if(window.__JVZ__.pendingUpdateCount>0){window.__JVZ__.pendingUpdateCount=0;setTimeout(()=>updateBuyLinks(),0)}}}
-      function debounce(fn,d){let t=null;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d)}}
-      function init(){updateBuyLinks();fireClickOnce();const hm=debounce(()=>updateBuyLinks(),DEBOUNCE_MS);const ob=new MutationObserver(recs=>{if(window.__JVZ__.updating){window.__JVZ__.pendingUpdateCount++;return}let u=false;for(const r of recs){if(r.type==='attributes'&&r.attributeName==='href'&&r.target instanceof Element){const wp=r.target.dataset.jvzProcessed==='true';const h=r.target.getAttribute('href')||'';if(wp){if(h!==(r.target.dataset.jvzLastHref||'')){r.target.removeAttribute('data-jvz-processed');r.target.removeAttribute('data-jvz-last-href');u=true;break}}else{if(parseJVZUrl(h)){u=true;break}}}for(const n of r.addedNodes){if(!(n instanceof Element))continue;const ls='a[href*="jvzoo.com"],a[href^="/b/"],a[href^="/B/"]';if((n.matches&&n.matches(ls))||(n.querySelector&&n.querySelector(ls))){u=true;break}}if(u)break}if(u)hm()});const attach=(retries=0)=>{if(!document.body){if(retries<50)setTimeout(()=>attach(retries+1),10);return}ob.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})};attach()}
-      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-    })();
-</script>
-<img src="https://i.jvzoo.com/119215/461127/99" width="1" height="1" alt="" />
 </body></html>

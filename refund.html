@@ -1,50 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script data-jvz-button-params="20261215">
-/* Forward supplied affiliate attribution to current and dynamically added JVZoo buy links. */
-;(function () {
-  if (window.__JVZ_BUTTON_PARAMS__) return;
-  window.__JVZ_BUTTON_PARAMS__ = true;
-  const params = new Map();
-  new URLSearchParams(location.search).forEach(function (value, key) {
-    key = key.toLowerCase();
-    if ((key === 'aid' || key === 'tid') && value.trim()) params.set(key, value);
-  });
-  if (!params.size) return;
-  function rewrite(anchor) {
-    if (!anchor || !anchor.getAttribute) return;
-    try {
-      const url = new URL(anchor.getAttribute('href'), location.href);
-      if (!/^(?:www\.|checkout\.|i\.)?jvzoo\.com$/i.test(url.hostname) || !/^\/b\//i.test(url.pathname)) return;
-      params.forEach(function (value, key) {
-        Array.from(url.searchParams.keys()).forEach(function (existing) {
-          if (existing.toLowerCase() === key) url.searchParams.delete(existing);
-        });
-        url.searchParams.set(key, value);
-      });
-      if (anchor.href !== url.href) anchor.setAttribute('href', url.href);
-    } catch (_) {}
-  }
-  function scan(root) {
-    if (root.matches && root.matches('a[href]')) rewrite(root);
-    if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(rewrite);
-  }
-  new MutationObserver(function (records) {
-    records.forEach(function (record) {
-      if (record.type === 'attributes') rewrite(record.target);
-      else record.addedNodes.forEach(scan);
-    });
-  }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['href']});
-  ['pointerdown', 'click', 'auxclick'].forEach(function (type) {
-    document.addEventListener(type, function (event) {
-      const target = event.target.closest && event.target.closest('a[href]');
-      if (target) rewrite(target);
-    }, true);
-  });
-  scan(document);
-})();
-
-</script>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Refund Policy &mdash; IntelliPay Research</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +48,7 @@ for it. That is the one-time panel access purchase and each optional upgrade off
   <thead><tr><th>Product</th><th>Price</th><th>Billing</th></tr></thead>
   <tbody>
     <tr><td>Panel access</td><td class="p">$19</td><td>One time</td></tr>
-    <tr><td>Elite Membership</td><td class="p">$149</td><td>One time</td></tr>
+    <tr><td>Elite Membership</td><td class="p">$99</td><td>One time</td></tr>
     <tr><td>Daily Earnings Limit</td><td class="p">$99</td><td>One time</td></tr>
     <tr><td>Faster Payouts</td><td class="p">$95</td><td>One time</td></tr>
     <tr><td>Monthly Income</td><td class="p">$69</td><td>One time</td></tr>
@@ -117,8 +72,8 @@ from its own charge date.</p>
   <li><strong>Email us</strong> at <a href="mailto:support@intellipayresearch.com">support@intellipayresearch.com</a>
   from the address you used at checkout. Put <em>Refund</em> in the subject line and include the name on
   the order and roughly when you bought, so we can find the charge.</li>
-  <li><strong>Or raise it with JVZoo</strong>, the payment gateway that processes charges for this
-  site, at <a href="https://support.jvzoo.com/" target="_blank" rel="noopener">support.jvzoo.com</a>.</li>
+  <li><strong>Or raise it with Commas</strong>, the payment gateway that processes charges for this
+  site, at <a href="https://support.commas.com/" target="_blank" rel="noopener">support.commas.com</a>.</li>
 </ul>
 <p>You do not need your order number. If you do not have it, your email address and approximate purchase
 date are enough.</p>
@@ -128,7 +83,7 @@ date are enough.</p>
 approved it is submitted straight away and the money goes back to the card or account you paid with
 &mdash; we cannot send it anywhere else. Your bank then takes its own time to post it, usually 5 to 10
 business days.</p>
-<p>Charges and refunds for this site are processed through JVZoo, so that is the name you will see
+<p>Charges and refunds for this site are processed through Commas, so that is the name you will see
 on your statement and on the refund when it arrives.</p>
 
 <h2>What happens to your access</h2>
@@ -153,12 +108,12 @@ anything on this page can go to
 <a href="mailto:support@intellipayresearch.com">support@intellipayresearch.com</a>.</p>
 
 <footer>
-  <div class="jvzoo-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+  <div class="processor-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
 <p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">We want to clarify that JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.jvzoo.com/">JVZoo Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">Payments on this site are securely processed by Commas. Commas provides payment processing for these products and does not endorse, approve, or review the products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.commas.com/">Commas Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
   <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
-  <a href="support.html">Support</a><a href="ftc-disclaimer.html">FTC Disclaimer</a><a href="refund.html">Refund Policy</a><a href="https://support.jvzoo.com/" target="_blank" rel="noopener">Billing Support</a><a href="compliance.html">What We Sell</a>
+  <a href="support.html">Support</a><a href="ftc-disclaimer.html">FTC Disclaimer</a><a href="refund.html">Refund Policy</a><a href="https://support.commas.com/" target="_blank" rel="noopener">Billing Support</a><a href="compliance.html">What We Sell</a>
   <p style="margin-top:12px">&copy; 2026 IntelliPay Research. All rights reserved.</p>
 </footer>
 </main></body></html>

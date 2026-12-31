@@ -2,11 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "builds": [
+    { "src": "api/**/*.mjs", "use": "@vercel/node" },
     { "src": "*.html", "use": "@vercel/static" },
-    { "src": "*.js", "use": "@vercel/static" }
+    { "src": "*.js", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/api/checkout/complete", "dest": "/api/checkout/complete.mjs" },
+    { "src": "/api/purchase", "dest": "/api/purchase.mjs" },
     { "src": "/", "dest": "/index.html" },
+    { "src": "/upsell1/?", "dest": "/upsell1.html" },
+    { "src": "/upsell2/?", "dest": "/upsell2.html" },
+    { "src": "/upsell3/?", "dest": "/upsell3.html" },
+    { "src": "/upsell4/?", "dest": "/upsell4.html" },
+    { "src": "/upsell5/?", "dest": "/upsell5.html" },
+    { "src": "/thank-you/?", "dest": "/thank-you.html" },
     { "handle": "filesystem" }
   ]
 }

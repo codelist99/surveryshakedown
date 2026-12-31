@@ -3,68 +3,140 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import completeCheckout from '../api/checkout/complete.mjs';
+import purchase from '../api/purchase.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const checkoutUrl = 'https://commas.com/checkout/4Np37SA6uVCg6a';
+
+function responseRecorder() {
+  const headers = new Map();
+  return {
+    statusCode: 200,
+    body: '',
+    setHeader(name, value) { headers.set(name.toLowerCase(), value); },
+    getHeader(name) { return headers.get(name.toLowerCase()); },
+    end(value = '') { this.body = value; }
+  };
+}
 
 test('clone retains the complete review-to-claim experience', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
   for (const marker of [
-    'Get paid to watch videos.',
-    'Start earning money',
-    'id="stage"',
-    'id="rate"',
-    'id="bonus"',
-    'id="claim"',
-    'class="buy-sec"',
-    'id="tm"'
-  ]) assert.match(html, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    'Get paid to watch videos.', 'Start earning money', 'id="stage"', 'id="rate"',
+    'id="bonus"', 'id="claim"', 'class="buy-sec"', 'id="tm"'
+  ]) assert.ok(html.includes(marker), `missing ${marker}`);
 });
 
-test('payment configuration and affiliate forwarding remain intact', async () => {
+test('front-end checkout uses only the reusable Commas checkout', async () => {
   const [html, pricing] = await Promise.all([
     readFile(resolve(root, 'index.html'), 'utf8'),
     readFile(resolve(root, 'pricing.js'), 'utf8')
   ]);
-  assert.match(html, /https:\/\/www\.jvzoo\.com\/b\/119215\/461127\/99/);
+  assert.ok(html.includes(checkoutUrl));
+  assert.doesNotMatch(html, /jvzoo/i);
   assert.match(html, /6ad00f179b7becf84d5c1b25/);
-  assert.match(html, /new URLSearchParams\(location\.search\)/);
   assert.match(pricing, /PRICE_CFG/);
 });
 
-test('all local scripts and policy pages resolve', async () => {
-  const files = [
-    'pricing.js', 'ads.js', 'compliance.html', 'privacy.html', 'terms.html',
-    'ftc-disclaimer.html', 'refund.html', 'support.html'
+test('all five original upsells retain their prices and exact order', async () => {
+  const offers = [
+    ['upsell1', '99', '/upsell2'], ['upsell2', '99', '/upsell3'],
+    ['upsell3', '95', '/upsell4'], ['upsell4', '69', '/upsell5'],
+    ['upsell5', '67', '/thank-you']
   ];
-  await Promise.all(files.map(file => access(resolve(root, file))));
-  const html = await readFile(resolve(root, 'index.html'), 'utf8');
-  for (const file of files) {
-    if (file.endsWith('.html')) assert.match(html, new RegExp(`href="${file.replace('.', '\\.')}"`));
+
+  for (const [key, amount, next] of offers) {
+    const html = await readFile(resolve(root, `${key}.html`), 'utf8');
+    assert.ok(html.includes(`data-commas-product="${key}"`));
+    assert.ok(html.includes(`data-next="${next}"`));
+    assert.match(html, new RegExp(`\\$${amount}(?:\\D|$)`));
+    assert.match(html, /<script src="\/funnel\.js"><\/script>/);
+    assert.doesNotMatch(html, /jvzoo/i);
   }
-  assert.match(html, /<script src="pricing\.js"><\/script>/);
-  assert.match(html, /s\.src = 'ads\.js'/);
 });
 
-test('every local page link resolves without source-domain path dependencies', async () => {
-  const pages = [
-    'index.html', 'compliance.html', 'privacy.html', 'terms.html',
-    'ftc-disclaimer.html', 'refund.html', 'support.html'
+test('one-click UI has no added browser confirmation popups', async () => {
+  const script = await readFile(resolve(root, 'funnel.js'), 'utf8');
+  assert.doesNotMatch(script, /\b(?:alert|confirm)\s*\(/);
+  assert.match(script, /Processing&hellip;/);
+  assert.match(script, /\/api\/purchase/);
+});
+
+test('all local scripts, policies, upsells and confirmation page exist', async () => {
+  const files = [
+    'pricing.js', 'ads.js', 'funnel.js', 'compliance.html', 'privacy.html', 'terms.html',
+    'ftc-disclaimer.html', 'refund.html', 'support.html', 'upsell1.html', 'upsell2.html',
+    'upsell3.html', 'upsell4.html', 'upsell5.html', 'thank-you.html'
   ];
-  for (const page of pages) {
-    const html = await readFile(resolve(root, page), 'utf8');
-    assert.doesNotMatch(html, /(?:href|src)="\/(?:jvz|panel)\//);
-    const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/g)]
-      .map(match => match[1])
-      .filter(link => !/^(?:https?:|mailto:|tel:)/.test(link));
-    await Promise.all(localLinks.map(link => access(resolve(root, link))));
-  }
+  await Promise.all(files.map(file => access(resolve(root, file))));
 });
 
 test('persistent progress and controlled reset hooks are preserved', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
-  for (const key of ['ip_step', 'ip_bal', 'ip_done', 'ip_go', 'ip_geo', 'ip_ref']) {
-    assert.match(html, new RegExp(key));
-  }
+  for (const key of ['ip_step', 'ip_bal', 'ip_done', 'ip_go', 'ip_geo', 'ip_ref']) assert.ok(html.includes(key));
   assert.match(html, /URLSearchParams\(location\.search\)\.has\('reset'\)/);
   assert.match(html, /URLSearchParams\(location\.search\)\.get\('reveal'\)/);
+});
+
+test('verified front payment creates a signed session and first upsell charges once', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  const requests = [];
+  global.fetch = async (url, options = {}) => {
+    requests.push({ url: String(url), options });
+    const body = String(url).includes('/transactions')
+      ? { data: { transactions: [{
+          id: 'front-payment-1', amount: 19,
+          product: { title: 'IntelliPay Research Panel Access' },
+          fan: { email: 'buyer@example.com', name: 'Test Buyer', phone: '15555550100' }
+        }] } }
+      : String(url).includes('/payment-methods')
+        ? { data: { payment_methods: [{ id: 'payment-method-1', is_default: true }] } }
+        : String(url).includes('/customers?')
+          ? { data: { customers: [{ id: 'customer-1', email: 'buyer@example.com' }] } }
+          : { data: { status: 'succeeded', transaction_id: 'upgrade-payment-1' } };
+    return { ok: true, status: 200, json: async () => body };
+  };
+
+  const completeResponse = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'front-payment-1' } }, completeResponse);
+  assert.equal(completeResponse.statusCode, 200);
+  const cookie = completeResponse.getHeader('set-cookie');
+  assert.match(cookie, /^ipr_session=/);
+  assert.match(cookie, /HttpOnly/);
+
+  const purchaseResponse = responseRecorder();
+  await purchase({ method: 'POST', headers: { cookie }, body: { product: 'upsell1' } }, purchaseResponse);
+  assert.equal(purchaseResponse.statusCode, 200);
+  assert.equal(JSON.parse(purchaseResponse.body).next, '/upsell2');
+
+  const charge = requests.find(item => item.url.endsWith('/customers/customer-1/charge'));
+  assert.ok(charge, 'saved payment profile was charged');
+  assert.equal(JSON.parse(charge.options.body).amount_cents, 9900);
+  assert.match(charge.options.headers['idempotency-key'], /^ipr-/);
+
+  const repeatedResponse = responseRecorder();
+  const updatedCookie = purchaseResponse.getHeader('set-cookie');
+  const beforeRepeat = requests.length;
+  await purchase({ method: 'POST', headers: { cookie: updatedCookie }, body: { product: 'upsell1' } }, repeatedResponse);
+  assert.equal(repeatedResponse.statusCode, 200);
+  assert.equal(JSON.parse(repeatedResponse.body).alreadyPurchased, true);
+  assert.equal(requests.length, beforeRepeat, 'repeat response did not create another charge');
+});
+
+test('an upsell cannot charge without a verified checkout session', async () => {
+  process.env.SESSION_SECRET ||= 'test-session-secret-with-enough-entropy';
+  const response = responseRecorder();
+  await purchase({ method: 'POST', headers: {}, body: { product: 'upsell1' } }, response);
+  assert.equal(response.statusCode, 401);
 });

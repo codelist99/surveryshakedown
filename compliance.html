@@ -1,51 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script data-jvz-button-params="20261215">
-/* Forward supplied affiliate attribution to current and dynamically added JVZoo buy links. */
-;(function () {
-  if (window.__JVZ_BUTTON_PARAMS__) return;
-  window.__JVZ_BUTTON_PARAMS__ = true;
-  const params = new Map();
-  new URLSearchParams(location.search).forEach(function (value, key) {
-    key = key.toLowerCase();
-    if ((key === 'aid' || key === 'tid') && value.trim()) params.set(key, value);
-  });
-  if (!params.size) return;
-  function rewrite(anchor) {
-    if (!anchor || !anchor.getAttribute) return;
-    try {
-      const url = new URL(anchor.getAttribute('href'), location.href);
-      if (!/^(?:www\.|checkout\.|i\.)?jvzoo\.com$/i.test(url.hostname) || !/^\/b\//i.test(url.pathname)) return;
-      params.forEach(function (value, key) {
-        Array.from(url.searchParams.keys()).forEach(function (existing) {
-          if (existing.toLowerCase() === key) url.searchParams.delete(existing);
-        });
-        url.searchParams.set(key, value);
-      });
-      if (anchor.href !== url.href) anchor.setAttribute('href', url.href);
-    } catch (_) {}
-  }
-  function scan(root) {
-    if (root.matches && root.matches('a[href]')) rewrite(root);
-    if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(rewrite);
-  }
-  new MutationObserver(function (records) {
-    records.forEach(function (record) {
-      if (record.type === 'attributes') rewrite(record.target);
-      else record.addedNodes.forEach(scan);
-    });
-  }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['href']});
-  ['pointerdown', 'click', 'auxclick'].forEach(function (type) {
-    document.addEventListener(type, function (event) {
-      const target = event.target.closest && event.target.closest('a[href]');
-      if (target) rewrite(target);
-    }, true);
-  });
-  scan(document);
-})();
-
-</script>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What IntelliPay Research Sells &middot; IntelliPay Research</title>
 <meta name="description" content="A plain statement of what IntelliPay Research sells: paid market research panel access for $19 one time, the optional upgrades offered after purchase, the 30-day refund policy, and how to reach support.">
@@ -203,13 +158,13 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
     <div class="card">
       <p class="fe"><span class="amt">$19</span>
         <span class="when">One time, charged once at checkout. Nothing renews.</span></p>
-      <a class="buy" href="https://www.jvzoo.com/b/119215/461127/99">Get panel access &mdash; $19</a>
-      <p class="buynote">Secure checkout handled by JVZoo. 30-day money-back guarantee.</p>
+      <a class="buy" href="https://commas.com/checkout/4Np37SA6uVCg6a">Get panel access &mdash; $19</a>
+      <p class="buynote">Secure checkout handled by Commas. 30-day money-back guarantee.</p>
       <p>The $19 purchase is access to the IntelliPay Research panel. It is charged a single time. It is
         not a subscription, there is no trial that converts into a charge, and there is no recurring
         billing of any kind on this product.</p>
       <p>Access is delivered immediately after purchase, as a member area at
-        <a href="https://intellipayresearch.com/jvz/members/">JVZoo member area</a>. Inside it
+        <a href="https://intellipayresearch.com/jvz/members/">member area</a>. Inside it
         you get:</p>
       <ul>
         <li>A reviewer dashboard showing your logged reviews and your pending and released balances.</li>
@@ -240,7 +195,7 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
           <tr><th scope="col">Upgrade</th><th scope="col">Price</th><th scope="col">What it changes</th></tr>
         </thead>
         <tbody>
-          <tr><td>Elite Membership</td><td class="p">$149</td>
+          <tr><td>Elite Membership</td><td class="p">$99</td>
             <td>Access to confidential, pre-release campaigns, which are briefs for advertisements that
               have not been published yet and are held under confidentiality.</td></tr>
           <tr><td>Daily Earnings Limit</td><td class="p">$99</td>
@@ -268,10 +223,10 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
       <p><strong>30 days, money back.</strong> If you are not satisfied with the $19 panel access or with
         any optional upgrade you accepted, ask for a refund within 30 days of that purchase and it will be
         returned to you. You do not need to give a reason.</p>
-      <p>Purchases and refunds are processed by JVZoo, the payment gateway for this site. You can
-        request a refund or any other order support through JVZoo directly at
-        <a href="https://support.jvzoo.com/">support.jvzoo.com</a>,
-        or by emailing our support team, in which case we pass the request to JVZoo for you.</p>
+      <p>Purchases and refunds are processed by Commas, the payment gateway for this site. You can
+        request a refund or any other order support through Commas directly at
+        <a href="https://support.commas.com/">support.commas.com</a>,
+        or by emailing our support team, in which case we pass the request to Commas for you.</p>
       <p style="margin-bottom:0">Refunds are returned to the payment method used at checkout. Each charge
         &mdash; the $19 and each upgrade accepted &mdash; is refundable on its own.</p>
     </div>
@@ -284,17 +239,17 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
         <dt>Company</dt>
         <dd>IntelliPay Research, a private market research company.</dd>
         <dt>Websites</dt>
-        <dd><a href="https://intellipayresearch.com/jvz/">intellipay-jvzoo.pages.dev</a></dd>
+        <dd><a href="https://surveryshakedown.vercel.app/">surveryshakedown.vercel.app</a></dd>
         <dt>Member area</dt>
-        <dd><a href="https://intellipayresearch.com/jvz/members/">JVZoo member area</a></dd>
+        <dd><a href="https://intellipayresearch.com/jvz/members/">member area</a></dd>
         <dt>Support</dt>
         <dd><a href="mailto:support@intellipayresearch.com">support@intellipayresearch.com</a> &mdash;
           most messages are answered within one business day, and billing and refund requests are handled
           first. See the <a href="support.html">support page</a> for what to include.</dd>
         <dt>Billing and order support</dt>
-        <dd>JVZoo, the payment gateway, at
-          <a href="https://support.jvzoo.com/">support.jvzoo.com</a>.
-          Charges appear on your statement through JVZoo.</dd>
+        <dd>Commas, the payment gateway, at
+          <a href="https://support.commas.com/">support.commas.com</a>.
+          Charges appear on your statement through Commas.</dd>
         <dt>Policies</dt>
         <dd><a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms &amp; Conditions</a>
           and <a href="ftc-disclaimer.html">FTC Disclaimer</a>.</dd>
@@ -317,10 +272,10 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
 </div>
 
 <footer>
-  <div class="jvzoo-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
+  <div class="processor-disclaimer" style="font-size:16px;line-height:1.6;color:#252525;text-align:left;max-width:960px;margin:24px auto;padding:16px;background:#fff">
 <p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><strong>Disclaimer:</strong> Please note that this product does not provide any guarantee of income or success. The results achieved by the product owner or any other individuals mentioned are not indicative of future success or earnings. This website is not affiliated with FaceBook or any of its associated entities. Once you navigate away from FaceBook, the responsibility for the content and its usage lies solely with the user. All content on this website, including but not limited to text, images, and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification, or theft, whether intentional or unintentional, is strictly prohibited. Violators will be prosecuted to the fullest extent of the law.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">We want to clarify that JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
-<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.jvzoo.com/">JVZoo Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important">Payments on this site are securely processed by Commas. Commas provides payment processing for these products and does not endorse, approve, or review the products or any claims, statements, or opinions used in their promotion.</p>
+<p style="font-size:16px!important;line-height:1.6!important;color:#252525!important"><a href="https://support.commas.com/">Commas Billing Support</a> · <a href="support.html">IntelliPay Product Support</a></p></div>
   <p>IntelliPay Research is a private market research company. It is <strong>not</strong> an employer, and nothing here is an offer of employment. Review rates, balances, campaign counts and timelines shown on this page are examples used to explain how the panel works, not a promise of what you will be paid. There is no guarantee that you will earn any particular amount, or anything at all.</p>
   <p>Testimonials, case studies and examples found on this page are not intended to represent or guarantee that anyone will achieve the same or similar results. Individual experiences are not typical. Some material on this site is dramatised and may use actors, synthetic voices or synthetic imagery. This site is not part of, or endorsed by, Facebook, Google, YouTube, Snapchat, TikTok or any social media platform in any way.</p>
   <p>Disclaimer: Nothing on this site is legal, tax or financial advice. All content on this website, including but not limited to text, images and multimedia, is protected by copyright law and the Digital Millennium Copyright Act. Unauthorized copying, duplication, modification or theft, whether intentional or unintentional, is strictly prohibited.</p>
@@ -329,7 +284,7 @@ footer .links{font-size:11px;line-height:2;color:rgba(100,100,100,.5)}
     <a href="privacy.html">Privacy Policy</a> - <a href="terms.html">Terms &amp; Conditions</a> -
     <a href="ftc-disclaimer.html">FTC Disclaimer</a> - <a href="refund.html">Refund Policy</a> -
     <a href="support.html">Support</a> -
-    <a href="https://support.jvzoo.com/">Billing Support</a>
+    <a href="https://support.commas.com/">Billing Support</a>
   </div>
 </footer>
 
