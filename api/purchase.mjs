@@ -1,5 +1,6 @@
 import {
   chargeUpgrade,
+  findPaymentProfile,
   products,
   readJson,
   readSession,
@@ -23,13 +24,24 @@ export default async function handler(request, response) {
       });
     }
 
-    const purchased = Array.isArray(session.purchased) ? session.purchased : ['front'];
+    let activeSession = session;
+    if (!activeSession.customerId || !activeSession.paymentMethodId) {
+      const profile = await findPaymentProfile(activeSession.email);
+      activeSession = {
+        ...activeSession,
+        customerId: profile.customerId,
+        paymentMethodId: profile.paymentMethodId
+      };
+      setSession(response, activeSession);
+    }
+
+    const purchased = Array.isArray(activeSession.purchased) ? activeSession.purchased : ['front'];
     if (purchased.includes(productKey)) {
       return sendJson(response, 200, { ok: true, next: product.next, alreadyPurchased: true });
     }
 
-    const payment = await chargeUpgrade({ session, productKey });
-    setSession(response, { ...session, purchased: [...purchased, productKey] });
+    const payment = await chargeUpgrade({ session: activeSession, productKey });
+    setSession(response, { ...activeSession, purchased: [...purchased, productKey] });
     return sendJson(response, 200, {
       ok: true,
       next: product.next,

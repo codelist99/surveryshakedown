@@ -12,7 +12,12 @@ export default async function handler(request, response) {
   try {
     const input = await readJson(request);
     const payment = await verifyFrontPayment(input.paymentId);
-    const profile = await findPaymentProfile(payment.email);
+    let profile = { customerId: '', paymentMethodId: '' };
+    try {
+      profile = await findPaymentProfile(payment.email, { attempts: 1 });
+    } catch (error) {
+      if (Number(error.status) !== 409) throw error;
+    }
     setSession(response, {
       email: payment.email,
       name: payment.name,
@@ -23,7 +28,11 @@ export default async function handler(request, response) {
       purchased: ['front'],
       createdAt: Date.now()
     });
-    return sendJson(response, 200, { ok: true, next: '/upsell1' });
+    return sendJson(response, 200, {
+      ok: true,
+      next: '/upsell1',
+      profilePending: !profile.customerId || !profile.paymentMethodId
+    });
   } catch (error) {
     return sendJson(response, Number(error.status) || 409, { error: error.message || 'Payment confirmation failed.' });
   }

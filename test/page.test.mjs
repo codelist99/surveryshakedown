@@ -292,3 +292,179 @@ test('an idempotency replay advances without charging twice', async t => {
   assert.equal(JSON.parse(response.body).next, '/upsell2');
   assert.equal(chargeCalls, 1);
 });
+
+test('exact transaction verification does not wait for the checkout-session list', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  let listCalls = 0;
+  global.fetch = async url => {
+    const target = String(url);
+    if (target.endsWith('/transactions/ORD-exact-front')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          id: 'internal-exact-front',
+          public_transaction_id: 'ORD-exact-front',
+          amount: 19,
+          status: 'succeeded',
+          fan: { email: 'exact@example.com', name: 'Exact Buyer' }
+        }
+      })
+    };
+    if (target.includes('/checkout-sessions/')) {
+      listCalls += 1;
+      return { ok: true, status: 200, json: async () => ({ data: { transactions: [] } }) };
+    }
+    if (target.includes('/customers?')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { customers: [{ id: 'customer-exact', email: 'exact@example.com' }] } })
+    };
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { payment_methods: [{ id: 'method-exact', is_default: true }] } })
+    };
+  };
+
+  const response = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'ORD-exact-front' } }, response);
+  assert.equal(response.statusCode, 200);
+  assert.equal(JSON.parse(response.body).profilePending, false);
+  assert.equal(listCalls, 0);
+  assert.match(response.getHeader('set-cookie'), /^ipr_session=/);
+});
+
+test('legacy public transaction IDs still fall back to the checkout-session list', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  global.fetch = async url => {
+    const target = String(url);
+    if (target.endsWith('/transactions/ORD-list-only')) return {
+      ok: false,
+      status: 404,
+      json: async () => ({ message: 'Not found' })
+    };
+    if (target.includes('/checkout-sessions/')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          transactions: [{
+            id: 'internal-list-only',
+            public_transaction_id: 'ORD-list-only',
+            amount: 19,
+            status: 'succeeded',
+            fan: { email: 'list@example.com', name: 'List Buyer' }
+          }]
+        }
+      })
+    };
+    if (target.includes('/customers?')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { customers: [{ id: 'customer-list', email: 'list@example.com' }] } })
+    };
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { payment_methods: [{ id: 'method-list', is_default: true }] } })
+    };
+  };
+
+  const response = responseRecorder();
+  await completeCheckout({ method: 'POST', headers: {}, body: { paymentId: 'ORD-list-only' } }, response);
+  assert.equal(response.statusCode, 200);
+  assert.equal(JSON.parse(response.body).profilePending, false);
+});
+
+test('a pending Commas profile no longer blocks the funnel and is recovered on the upsell', async t => {
+  const previousFetch = global.fetch;
+  const previousKey = process.env.COMMAS_API_KEY;
+  const previousSecret = process.env.SESSION_SECRET;
+  process.env.COMMAS_API_KEY = 'test-key';
+  process.env.SESSION_SECRET = 'test-session-secret-with-enough-entropy';
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.COMMAS_API_KEY; else process.env.COMMAS_API_KEY = previousKey;
+    if (previousSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = previousSecret;
+  });
+
+  let profileReady = false;
+  let chargeCalls = 0;
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.endsWith('/transactions/ORD-profile-pending')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          id: 'internal-profile-pending',
+          public_transaction_id: 'ORD-profile-pending',
+          amount: 19,
+          status: 'succeeded',
+          fan: { email: 'pending@example.com', name: 'Pending Buyer' }
+        }
+      })
+    };
+    if (target.includes('/customers?')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: { customers: profileReady ? [{ id: 'customer-pending', email: 'pending@example.com' }] : [] }
+      })
+    };
+    if (target.includes('/payment-methods')) return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { payment_methods: [{ id: 'method-pending', is_default: true }] } })
+    };
+    chargeCalls += 1;
+    assert.equal(JSON.parse(options.body).payment_method_id, 'method-pending');
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { status: 'succeeded', transaction_id: 'upgrade-after-recovery' } })
+    };
+  };
+
+  const completeResponse = responseRecorder();
+  await completeCheckout({
+    method: 'POST',
+    headers: {},
+    body: { paymentId: 'ORD-profile-pending' }
+  }, completeResponse);
+  assert.equal(completeResponse.statusCode, 200);
+  assert.equal(JSON.parse(completeResponse.body).profilePending, true);
+
+  profileReady = true;
+  const purchaseResponse = responseRecorder();
+  await purchase({
+    method: 'POST',
+    headers: { cookie: completeResponse.getHeader('set-cookie') },
+    body: { product: 'upsell1' }
+  }, purchaseResponse);
+  assert.equal(purchaseResponse.statusCode, 200);
+  assert.equal(JSON.parse(purchaseResponse.body).next, '/upsell2');
+  assert.equal(chargeCalls, 1);
+  assert.match(purchaseResponse.getHeader('set-cookie'), /^ipr_session=/);
+});
