@@ -4,18 +4,27 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import completeCheckout from './api/checkout/complete.mjs';
 import purchase from './api/purchase.mjs';
+import adminApi from './api/admin/index.mjs';
+import adminPage from './api/admin/page.mjs';
+import events from './api/events.mjs';
+import unsubscribe from './api/unsubscribe.mjs';
+import emailCron from './api/cron/email.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT || 4174);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8'
+  '.json': 'application/json; charset=utf-8',
+  '.css': 'text/css; charset=utf-8'
 };
 
 const apiHandlers = new Map([
   ['/api/checkout/complete', completeCheckout],
-  ['/api/purchase', purchase]
+  ['/api/purchase', purchase],
+  ['/api/events', events],
+  ['/api/unsubscribe', unsubscribe],
+  ['/api/cron/email', emailCron]
 ]);
 
 const pageRoutes = new Map([
@@ -31,6 +40,8 @@ const pageRoutes = new Map([
 createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
   const cleanPath = url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : url.pathname;
+  if (cleanPath === '/admin') return adminPage(request, response);
+  if (cleanPath.startsWith('/api/admin/')) return adminApi(request, response);
   const apiHandler = apiHandlers.get(cleanPath);
   if (apiHandler) return apiHandler(request, response);
 

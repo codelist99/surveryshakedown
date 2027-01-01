@@ -7,6 +7,7 @@ import {
   sendJson,
   setSession
 } from '../lib/commas.mjs';
+import { runAfterResponse } from '../lib/background.mjs';
 
 export default async function handler(request, response) {
   if (request.method !== 'POST') return sendJson(response, 405, { error: 'Method not allowed.' });
@@ -33,6 +34,12 @@ export default async function handler(request, response) {
         paymentMethodId: profile.paymentMethodId
       };
       setSession(response, activeSession);
+      if (process.env.DATABASE_URL) {
+        runAfterResponse('saved_profile_record', async () => {
+          const { updateSavedProfile } = await import('../lib/admin-store.mjs');
+          await updateSavedProfile(activeSession);
+        });
+      }
     }
 
     const purchased = Array.isArray(activeSession.purchased) ? activeSession.purchased : ['front'];
@@ -40,7 +47,26 @@ export default async function handler(request, response) {
       return sendJson(response, 200, { ok: true, next: product.next, alreadyPurchased: true });
     }
 
-    const payment = await chargeUpgrade({ session: activeSession, productKey });
+    let payment;
+    try {
+      payment = await chargeUpgrade({ session: activeSession, productKey });
+    } catch (error) {
+      if (process.env.DATABASE_URL) {
+        runAfterResponse('upgrade_failure_record', async () => {
+          const store = await import('../lib/admin-store.mjs');
+          const context = await store.prepareUpgrade(activeSession, productKey);
+          await store.recordUpgradeFailure(context, error);
+        });
+      }
+      throw error;
+    }
+    if (process.env.DATABASE_URL) {
+      runAfterResponse('upgrade_success_record', async () => {
+        const store = await import('../lib/admin-store.mjs');
+        const context = await store.prepareUpgrade(activeSession, productKey);
+        await store.recordUpgradeSuccess(context, payment);
+      });
+    }
     setSession(response, { ...activeSession, purchased: [...purchased, productKey] });
     return sendJson(response, 200, {
       ok: true,

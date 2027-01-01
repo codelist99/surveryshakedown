@@ -8,6 +8,12 @@
     { "src": "assets/**", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/admin/?", "dest": "/api/admin/page.mjs" },
+    { "src": "/api/admin/login", "dest": "/api/admin/index.mjs?__route=login" },
+    { "src": "/api/admin/(.*)", "dest": "/api/admin/index.mjs?__route=$1" },
+    { "src": "/api/events", "dest": "/api/events.mjs" },
+    { "src": "/api/unsubscribe", "dest": "/api/unsubscribe.mjs" },
+    { "src": "/api/cron/email", "dest": "/api/cron/email.mjs" },
     { "src": "/api/checkout/complete", "dest": "/api/checkout/complete.mjs" },
     { "src": "/api/purchase", "dest": "/api/purchase.mjs" },
     { "src": "/", "dest": "/index.html" },

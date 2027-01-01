@@ -29,7 +29,7 @@
     const response = await fetch('/api/checkout/complete', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ paymentId })
+      body: JSON.stringify({ paymentId, tracking: Object.fromEntries(tracking) })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || 'Payment confirmation is still processing.');
